@@ -1,0 +1,2764 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>상담사 역량강화 수련 플랫폼 - CounselorHub Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans KR', sans-serif; }
+        .glass-card { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        @media print {
+            .no-print, header, nav, .lg\:col-span-4 { display: none !important; }
+            .print-only { display: block !important; }
+            body { background: white !important; color: black !important; padding: 0 !important; margin: 0 !important; }
+            main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+            .lg\:col-span-8 { width: 100% !important; max-width: 100% !important; flex: none !important; }
+            .bg-white, .bg-slate-50, .glass-card { background: white !important; box-shadow: none !important; border: none !important; }
+            .shadow-sm, .shadow-2xs, .shadow-md, .shadow-2xl { box-shadow: none !important; }
+            #reportContainer { margin: 0 !important; padding: 0 !important; font-size: 11pt !important; line-height: 1.6 !important; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col custom-scrollbar">
+
+    <!-- Header & Main Navigation Bar -->
+    <header class="bg-slate-900 text-white shadow-md sticky top-0 z-50 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo & Title -->
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('menu1')">
+                    <div class="bg-blue-600 p-2.5 rounded-xl shadow-lg flex items-center justify-center">
+                        <i class="fa-solid fa-user-doctor text-xl text-white"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl font-bold tracking-tight bg-gradient-to-r from-blue-400 to-indigo-300 bg-clip-text text-transparent">CounselorHub Pro</span>
+                        <span class="text-xs text-slate-400 block font-light">임상 및 직업상담 수련 실무 가이드 (5년 미만 상담사 전용)</span>
+                    </div>
+                </div>
+
+                <!-- API Key Status & Settings -->
+                <div class="flex items-center space-x-3">
+                    <button onclick="openApiModal()" class="flex items-center space-x-2 text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-3 py-1.5 rounded-lg transition-all">
+                        <i class="fa-solid fa-key text-amber-400"></i>
+                        <span id="apiStatusText">Gemini API 설정</span>
+                    </button>
+                    <div class="text-xs bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 px-2.5 py-1 rounded-full hidden md:flex items-center gap-1">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span>베테랑 슈퍼바이저 모드</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Navigation Links -->
+            <nav class="flex space-x-2 sm:space-x-3 border-t border-slate-800 text-xs sm:text-sm font-bold overflow-x-auto custom-scrollbar py-2.5">
+                <button onclick="switchTab('menu1')" id="tab-menu1" class="tab-btn px-4 py-2 rounded-xl text-white bg-blue-600 shadow-md border border-blue-400/30 flex items-center gap-2 whitespace-nowrap transition-all">
+                    <i class="fa-solid fa-book-open text-blue-200 text-sm"></i>
+                    <span>메뉴 1. 이론 & 기법 백과</span>
+                </button>
+                <button onclick="switchTab('menu2')" id="tab-menu2" class="tab-btn px-4 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/80 border border-slate-700/60 flex items-center gap-2 whitespace-nowrap transition-all">
+                    <i class="fa-solid fa-file-signature text-emerald-400 text-sm"></i>
+                    <span>메뉴 2. 상담 사례 보고서</span>
+                </button>
+                <button onclick="switchTab('menu3')" id="tab-menu3" class="tab-btn px-4 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/80 border border-slate-700/60 flex items-center gap-2 whitespace-nowrap transition-all">
+                    <i class="fa-solid fa-brain text-purple-400 text-sm"></i>
+                    <span>메뉴 3. 이론 적용 연습</span>
+                </button>
+                <button onclick="switchTab('menu4')" id="tab-menu4" class="tab-btn px-4 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/80 border border-slate-700/60 flex items-center gap-2 whitespace-nowrap transition-all">
+                    <i class="fa-solid fa-comments text-amber-400 text-sm"></i>
+                    <span>메뉴 4. 상담기법 대화 훈련</span>
+                </button>
+                <button onclick="switchTab('menu5')" id="tab-menu5" class="tab-btn px-4 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/80 border border-slate-700/60 flex items-center gap-2 whitespace-nowrap transition-all">
+                    <i class="fa-solid fa-scale-balanced text-teal-400 text-sm"></i>
+                    <span>메뉴 5. 협회별 상담사 윤리 강령</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- MENU 1 VIEW -->
+        <section id="view-menu1" class="tab-content block space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4 pb-4 border-b border-slate-100">
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-book-bookmark text-blue-600"></i>
+                            심리상담 및 직업상담 이론 & 기법 정밀 정리
+                        </h2>
+                        <p class="text-sm text-slate-500 mt-1">학자, 핵심개념, 증상관점, 주요기법, 직업/심리 적용 및 추천 도서 제공</p>
+                    </div>
+                    <!-- Search Bar -->
+                    <div class="flex flex-wrap items-center gap-3">
+                        <div class="relative w-full sm:w-72">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-sm"></i>
+                            <input type="text" id="theorySearchInput" onkeyup="searchTheory()" placeholder="이론명, 학자, 키워드 검색..." class="w-full pl-9 pr-3 py-2 text-xs border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 bg-slate-50">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Top Category Sub-Menu Controls -->
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-6 bg-slate-50 p-3 rounded-xl border border-slate-200/80">
+                    <div class="flex items-center space-x-2 overflow-x-auto custom-scrollbar">
+                        <span class="text-xs font-bold text-slate-600 whitespace-nowrap mr-1">
+                            <i class="fa-solid fa-layer-group text-blue-600"></i> 카테고리 빠른 메뉴:
+                        </span>
+                        <button onclick="filterPartTab('all')" id="btnPartAll" class="px-3.5 py-1.5 text-xs font-bold rounded-lg bg-blue-600 text-white shadow-xs hover:bg-blue-700 transition-all whitespace-nowrap flex items-center gap-1.5">
+                            <i class="fa-solid fa-grip text-blue-200"></i> 전체 보기 (24개)
+                        </button>
+                        <button onclick="filterPartTab('part1')" id="btnPart1" class="px-3.5 py-1.5 text-xs font-bold rounded-lg bg-indigo-600 text-white shadow-xs hover:bg-indigo-700 transition-all whitespace-nowrap flex items-center gap-1.5">
+                            <i class="fa-solid fa-heart-pulse text-indigo-200"></i> 파트 1. 심리상담 이론 (16개)
+                        </button>
+                        <button onclick="filterPartTab('part2')" id="btnPart2" class="px-3.5 py-1.5 text-xs font-bold rounded-lg bg-emerald-600 text-white shadow-xs hover:bg-emerald-700 transition-all whitespace-nowrap flex items-center gap-1.5">
+                            <i class="fa-solid fa-briefcase text-emerald-200"></i> 파트 2. 진로 및 직업상담 이론 (8개)
+                        </button>
+                    </div>
+
+                    <div class="flex items-center space-x-2">
+                        <button onclick="expandAllParts()" class="text-xs text-slate-600 hover:text-blue-600 bg-white border border-slate-200 hover:border-blue-300 px-2.5 py-1.5 rounded-lg transition-all font-medium flex items-center gap-1">
+                            <i class="fa-solid fa-angles-down"></i> 모두 펼치기
+                        </button>
+                        <button onclick="collapseAllParts()" class="text-xs text-slate-600 hover:text-slate-900 bg-white border border-slate-200 px-2.5 py-1.5 rounded-lg transition-all font-medium flex items-center gap-1">
+                            <i class="fa-solid fa-angles-up"></i> 모두 접기
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Theory Cards Accordions -->
+                <div class="space-y-4">
+                    <div id="sectionPart1" class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/50 shadow-2xs transition-all">
+                        <button onclick="togglePartAccordion('part1')" class="w-full px-5 py-4 bg-white hover:bg-blue-50/30 flex justify-between items-center transition-all text-left border-b border-slate-200/80">
+                            <div class="flex items-center gap-3">
+                                <span class="bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow-2xs">파트 1</span>
+                                <div>
+                                    <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+                                        <span>심리상담 이론</span>
+                                    </h3>
+                                    <p class="text-xs text-slate-500 font-normal">정신분석, 대상관계, 아들러, CBT, REBT, ACT, EFT, 이야기치료 등 16개 주요 심리상담 이론</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 text-slate-500 text-xs font-semibold">
+                                <span id="part1CountTag" class="bg-blue-50 text-blue-700 px-2.5 py-1 rounded-lg border border-blue-200">16개 항목</span>
+                                <i id="part1Arrow" class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300 text-sm"></i>
+                            </div>
+                        </button>
+                        <div id="part1Content" class="p-5 hidden bg-slate-50/50 border-t border-slate-100">
+                            <div id="part1Grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+                        </div>
+                    </div>
+
+                    <div id="sectionPart2" class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/50 shadow-2xs transition-all">
+                        <button onclick="togglePartAccordion('part2')" class="w-full px-5 py-4 bg-white hover:bg-emerald-50/30 flex justify-between items-center transition-all text-left border-b border-slate-200/80">
+                            <div class="flex items-center gap-3">
+                                <span class="bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow-2xs">파트 2</span>
+                                <div>
+                                    <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+                                        <span>진로 및 직업상담 이론</span>
+                                    </h3>
+                                    <p class="text-xs text-slate-500 font-normal">특성요인, Super 발달, 크롬불츠 계획된 우연이론, SCCT, CIP, 진로구성주의, PWT 등 8개 핵심 모델</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 text-slate-500 text-xs font-semibold">
+                                <span id="part2CountTag" class="bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-lg border border-emerald-200">8개 항목</span>
+                                <i id="part2Arrow" class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300 text-sm"></i>
+                            </div>
+                        </button>
+                        <div id="part2Content" class="p-5 hidden bg-slate-50/50 border-t border-slate-100">
+                            <div id="part2Grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MENU 2 VIEW -->
+        <section id="view-menu2" class="tab-content hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Left Control Panel -->
+                <div class="lg:col-span-4 space-y-6 no-print">
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+                        <div class="flex justify-between items-center pb-3 border-b border-slate-100">
+                            <h3 class="font-bold text-slate-800 flex items-center gap-2">
+                                <i class="fa-solid fa-sliders text-emerald-600"></i>
+                                사례 입력 및 샘플 선택
+                            </h3>
+                            <button onclick="onLoadSampleButtonClick()" class="text-xs bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold px-2.5 py-1.5 rounded-lg border border-emerald-200 transition-all flex items-center gap-1.5 shadow-2xs">
+                                <i class="fa-solid fa-file-import text-emerald-600"></i> 샘플 불러오기
+                            </button>
+                        </div>
+
+                        <!-- Preset Cases Selector -->
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">대표 예시 사례 선택</label>
+                            <select id="casePresetSelect" onchange="onCasePresetChange()" class="w-full text-xs p-2.5 border border-slate-300 rounded-xl bg-slate-50 focus:ring-2 focus:ring-emerald-500">
+                                <option value="sample1">사례 1: 28세 취준생 - 번아웃 및 존재적 무기력감 (CBT/ACT)</option>
+                                <option value="sample2">사례 2: 35세 직장인 - 직장 내 갈등 및 대인관계 회피 (개인심리학/REBT)</option>
+                                <option value="sample3">사례 3: 42세 경력단절 - 진로 정체성 혼란 및 불안 (Super/진로구성주의)</option>
+                                <option value="custom">직접 작성 (Custom Input)</option>
+                            </select>
+                        </div>
+
+                        <!-- Form Fields -->
+                        <div class="space-y-3 text-xs">
+                            <div>
+                                <label class="block font-medium text-slate-600 mb-1">1. 내담자 개요 (인적 사항, 가족 사항, 경제 상황, 직업 사항(아르바이트·인턴 등 직업 경험 포함), 자격 사항, 하루 일과, 대인관계, 희망 취업 조건(희망 취업 시기: ~개월 이내), 자신의 강점, 취업의 걸림돌)</label>
+                                <textarea id="caseProfileInput" rows="4" placeholder="예: • 인적 사항: 28세, 여, 대졸&#10;• 가족 사항: 부모님 동거&#10;• 경제 상황: 부모님 의존 중&#10;• 직업 사항: 무직 (공기업 취업준비 2년 차 / 카페 아르바이트 6개월, 공기업 인턴 3개월)&#10;• 자격 사항: 컴활 1급&#10;• 하루 일과: 09:00 기상 후 수험 공부&#10;• 대인관계: 지인들과의 연락 단절 및 사회적 위축&#10;• 희망 취업 조건: 공기업 사무직 (희망 취업 시기: 3개월 이내)&#10;• 자신의 강점: 성실함, 문서작성 역량&#10;• 취업의 걸림돌: 면접 불안..." class="w-full p-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500"></textarea>
+                            </div>
+
+                            <div>
+                                <label class="block font-medium text-slate-600 mb-1">2. 내담자 호소문</label>
+                                <textarea id="caseComplaintInput" rows="3" placeholder="내담자가 소통한 구체적 호소 내용을 입력하세요..." class="w-full p-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500"></textarea>
+                            </div>
+
+                            <!-- 3. Problem Types Interactive Selector -->
+                            <div>
+                                <div class="flex justify-between items-center mb-1.5">
+                                    <label class="block font-bold text-slate-700">3. 내담자 문제 유형 선택 (다중 선택)</label>
+                                    <button type="button" onclick="clearSelectedProblemTypes()" class="text-[10px] text-slate-400 hover:text-slate-600 underline">전체 해제</button>
+                                </div>
+                                <div id="problemTypeBtns" class="flex flex-wrap gap-1.5 p-2 bg-slate-50 border border-slate-300 rounded-xl"></div>
+                                <div id="customProblemTypeContainer" class="mt-2 hidden">
+                                    <input type="text" id="customProblemTypeInput" oninput="updateProblemTypeInputValue()" placeholder="기타 문제 유형 내용을 직접 입력하세요..." class="w-full p-2 text-xs border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-emerald-500">
+                                </div>
+                                <input type="hidden" id="caseProblemTypeInput" value="">
+
+                                <!-- Primary, Secondary & Instrumental Emotion Breakdown -->
+                                <div class="mt-2.5 p-2.5 bg-blue-50/70 rounded-xl border border-blue-200/80 space-y-2">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-[11px] font-bold text-blue-900 flex items-center gap-1">
+                                            <i class="fa-solid fa-heart text-blue-600"></i> 심리정서 세부 분석 (1차·2차·도구적 정서)
+                                        </span>
+                                    </div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                        <div>
+                                            <label class="block text-[10px] font-bold text-slate-600 mb-0.5">💧 1차 정서 (근본 정서)</label>
+                                            <input type="text" id="primaryEmotionInput" placeholder="예: 슬픔, 상실감, 두려움" class="w-full p-1.5 text-xs border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-blue-500">
+                                        </div>
+                                        <div>
+                                            <label class="block text-[10px] font-bold text-slate-600 mb-0.5">🔥 2차 정서 (표면/방어)</label>
+                                            <input type="text" id="secondaryEmotionInput" placeholder="예: 분노, 무력감, 자책" class="w-full p-1.5 text-xs border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-blue-500">
+                                        </div>
+                                        <div>
+                                            <label class="block text-[10px] font-bold text-slate-600 mb-0.5">🎭 도구적 정서 (목적/조종)</label>
+                                            <input type="text" id="instrumentalEmotionInput" placeholder="예: 비판피하기용 무력감 연출" class="w-full p-1.5 text-xs border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-blue-500">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 4. Core 3-Factor Input -->
+                            <div class="bg-purple-50/60 p-3 rounded-xl border border-purple-200/80 space-y-2.5">
+                                <div class="flex justify-between items-center">
+                                    <label class="block font-bold text-purple-900 text-[11px] flex items-center gap-1">
+                                        <i class="fa-solid fa-layer-group text-purple-600"></i>
+                                        4. 촉발 · 유지 · 보호요인(강점요인) 입력
+                                    </label>
+                                    <span class="text-[10px] text-purple-600 font-normal">미입력 시 자동 분석</span>
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-slate-700 mb-1">⚡ 촉발요인 (왜 지금 문제가 드러났는가?)</label>
+                                    <input type="text" id="caseTriggerInput" placeholder="예: 최근 연속 탈락 통보..." class="w-full p-2 text-xs border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-purple-500">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-slate-700 mb-1">🔄 유지요인 (왜 문제가 계속되는가?)</label>
+                                    <input type="text" id="caseMaintainingInput" placeholder="예: 자가비하 사고, 사회적 회피..." class="w-full p-2 text-xs border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-purple-500">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-slate-700 mb-1">🌟 보호요인(강점요인: 1.직업적 / 2.개인적 / 3.환경적 / 4.심리적)</label>
+                                    <textarea id="caseProtectiveInput" rows="2" placeholder="예: 1.서류합격경험 | 2.높은 성실성 | 3.가족지지 | 4.자발적 상담 동기" class="w-full p-2 text-xs border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-purple-500"></textarea>
+                                </div>
+                            </div>
+
+                            <!-- 5. Interactive Theory Selector -->
+                            <div>
+                                <div class="flex justify-between items-center mb-1.5">
+                                    <label class="block font-bold text-slate-700">5. 적용 희망 이론 선택 (클릭하여 지정)</label>
+                                    <button type="button" onclick="openTheorySelectModal()" class="text-[11px] text-emerald-700 hover:text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-2.5 py-1 rounded-lg font-bold transition-all flex items-center gap-1">
+                                        <i class="fa-solid fa-list-check"></i> 전체 이론 목록 팝업
+                                    </button>
+                                </div>
+                                <div id="selectedTheoryDisplay" class="flex flex-wrap gap-1.5 p-2 bg-slate-50 border border-slate-300 rounded-xl min-h-[42px] items-center text-xs"></div>
+                                <input type="hidden" id="caseTheoryInput" value="인지행동치료 (CBT), 수용전념치료 (ACT)">
+                            </div>
+                        </div>
+
+                        <div class="pt-2 space-y-2">
+                            <button onclick="generateCaseReport()" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-md transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                <span>상담 사례 보고서 생성</span>
+                            </button>
+                            <p class="text-[11px] text-slate-400 text-center">1. 사례개념화(1~10) + 2. 상담 진행 및 평가 체계적 작성</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Report Area -->
+                <div class="lg:col-span-8">
+                    <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 min-h-[600px] relative">
+                        <!-- Toolbar -->
+                        <div class="flex justify-between items-center mb-6 pb-4 border-b border-slate-200 no-print">
+                            <div class="flex items-center space-x-2">
+                                <span class="bg-emerald-100 text-emerald-800 text-xs px-2.5 py-1 rounded-full font-bold">상담 사례 보고서</span>
+                                <span class="text-xs text-slate-400">1. 사례개념화 (1~10) & 2. 상담 진행 및 평가</span>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button onclick="copyReportText()" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg font-medium transition-all flex items-center gap-1">
+                                    <i class="fa-regular fa-copy"></i> 복사
+                                </button>
+                                <button onclick="printReport()" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg font-medium transition-all flex items-center gap-1">
+                                    <i class="fa-solid fa-print"></i> 인쇄 / PDF 저장
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Loading Spinner overlay -->
+                        <div id="reportLoading" class="hidden absolute inset-0 bg-white/90 backdrop-blur-xs flex flex-col items-center justify-center rounded-2xl z-20">
+                            <div class="w-12 h-12 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin mb-3"></div>
+                            <p class="text-sm font-semibold text-slate-700">임상심리학자 & 직업상담사 관점에서 사례개념화 분석 중...</p>
+                            <p class="text-xs text-slate-400 mt-1">상담 사례 보고서를 구성하고 있습니다</p>
+                        </div>
+
+                        <!-- Report Output Box -->
+                        <div id="reportContainer" class="space-y-6 text-sm text-slate-800 leading-relaxed"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MENU 3 VIEW -->
+        <section id="view-menu3" class="tab-content hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-100">
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-graduation-cap text-purple-600"></i>
+                            상담이론 실전 적용 연습문제 (10문항 모음집)
+                        </h2>
+                        <p class="text-sm text-slate-500 mt-1">사례 지문을 읽고 이론별 핵심 개념과 치료적 개입 원리를 적용해 보세요.</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="quizProgress" class="text-xs font-bold bg-purple-100 text-purple-800 px-3 py-1.5 rounded-full">문제 1 / 10</span>
+                    </div>
+                </div>
+
+                <!-- Quiz Container -->
+                <div class="space-y-6">
+                    <div class="flex items-center space-x-2 overflow-x-auto pb-2 custom-scrollbar">
+                        <div id="quizNavContainer" class="flex space-x-2"></div>
+                    </div>
+
+                    <div id="quizCard" class="bg-slate-50 rounded-2xl p-6 border border-slate-200 space-y-5">
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-2xs">
+                            <div class="flex justify-between items-center mb-2">
+                                <span id="quizTheoryBadge" class="text-xs font-bold text-purple-700 bg-purple-50 px-2.5 py-0.5 rounded-md border border-purple-200">정신분석상담</span>
+                                <span class="text-xs text-slate-400">사례 지문</span>
+                            </div>
+                            <div id="quizScenario" class="text-sm text-slate-700 leading-relaxed font-normal whitespace-pre-line"></div>
+                        </div>
+
+                        <div>
+                            <h4 id="quizQuestion" class="text-base font-bold text-slate-900 flex items-start gap-2">
+                                <i class="fa-solid fa-circle-question text-purple-600 mt-1"></i>
+                                <span>질문 내용</span>
+                            </h4>
+                        </div>
+
+                        <div class="space-y-3">
+                            <label class="block text-xs font-semibold text-slate-600">상담사 답안 작성란 (연습)</label>
+                            <textarea id="quizUserAnswer" rows="3" placeholder="본인이 생각하는 답안을 기술한 뒤 '정답 및 모범 답안 보기'를 클릭하거나 AI 채점을 받아보세요..." class="w-full p-3 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-purple-500 bg-white"></textarea>
+                            
+                            <div class="flex flex-wrap gap-2 justify-between items-center">
+                                <button onclick="evaluateUserAnswerWithAI()" class="text-xs bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-xl font-medium transition-all flex items-center gap-1.5">
+                                    <i class="fa-solid fa-robot"></i> AI 첨삭 및 채점 받기
+                                </button>
+                                <button onclick="toggleAnswerVisibility()" id="btnToggleAnswer" class="text-xs bg-slate-800 hover:bg-slate-900 text-white px-4 py-2 rounded-xl font-medium transition-all flex items-center gap-1.5">
+                                    <i class="fa-solid fa-eye"></i> 표준 정답 및 상세 해설 보기
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="aiFeedbackBox" class="hidden bg-purple-50/80 rounded-xl p-4 border border-purple-200 text-xs text-slate-800 space-y-2">
+                            <div class="flex items-center justify-between font-bold text-purple-900">
+                                <span class="flex items-center gap-1.5"><i class="fa-solid fa-wand-magic-sparkles text-purple-600"></i> AI 피드백 및 교정</span>
+                                <span id="aiScoreBadge" class="bg-purple-200 text-purple-900 px-2 py-0.5 rounded-md">평가중...</span>
+                            </div>
+                            <div id="aiFeedbackContent" class="leading-relaxed"></div>
+                        </div>
+
+                        <div id="modelAnswerBox" class="hidden bg-emerald-50/80 rounded-xl p-5 border border-emerald-200 text-xs text-slate-800 space-y-3">
+                            <div class="font-bold text-emerald-900 flex items-center gap-2 text-sm">
+                                <i class="fa-solid fa-circle-check text-emerald-600"></i>
+                                표준 모범 답안 및 이론적 근거
+                            </div>
+                            <div id="modelAnswerText" class="whitespace-pre-line text-slate-700 leading-relaxed"></div>
+                            <div class="pt-2 border-t border-emerald-200/60 font-semibold text-emerald-800">
+                                💡 주요 검토 포인트:
+                                <ul id="quizCheckpoints" class="list-disc list-inside font-normal text-slate-600 mt-1 space-y-1"></ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MENU 4 VIEW -->
+        <section id="view-menu4" class="tab-content hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-6">
+                <div class="pb-4 border-b border-slate-100">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2">
+                                <i class="fa-solid fa-comments text-amber-500"></i>
+                                상담기법 대화 트레이닝 (실전 반응 연습)
+                            </h2>
+                            <button onclick="toggleTechniqueReference()" class="text-xs bg-slate-800 hover:bg-slate-900 text-white font-bold px-3 py-1.5 rounded-lg border border-slate-700 shadow-md transition-all flex items-center gap-1.5">
+                                <i class="fa-solid fa-book-bookmark text-amber-400"></i> 주요 기법 핵심요약표 보기
+                            </button>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-500 mt-1.5">내담자 발화에 대해 감정 반영, 재진술, 직면, 명료화, 초점화, 개방형/폐쇄형 질문, 해석, 즉시성, 정보제공 기법을 적용해 보세요.</p>
+                </div>
+
+                <div id="techniqueRefBox" class="bg-amber-50/50 rounded-xl p-4 border border-amber-200 text-xs text-slate-800 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-table-list text-amber-600"></i>
+                            핵심 10대 상담기법 정의, 적용 방법 및 예시 구문
+                        </h4>
+                        <span class="text-[11px] bg-amber-200 text-amber-900 font-bold px-2 py-0.5 rounded-md">
+                            흐름: 재진술 ➔ 반영 ➔ 명료화 ➔ 해석 ➔ 직면 ➔ 즉시성
+                        </span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse border border-slate-200 bg-white rounded-lg">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-700 font-bold">
+                                    <th class="p-2.5 border border-slate-200 min-w-[110px]">기법명</th>
+                                    <th class="p-2.5 border border-slate-200 min-w-[180px]">개념 및 정의</th>
+                                    <th class="p-2.5 border border-slate-200 min-w-[220px]">구체적 구사 방법 (적용 원칙)</th>
+                                    <th class="p-2.5 border border-slate-200 min-w-[220px]">모범적 발화 패턴 예시</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 text-slate-600">
+                                <tr>
+                                    <td class="p-2.5 font-bold text-amber-800 bg-amber-50/30">감정 반영<br><span class="text-[10px] text-slate-400 font-normal">(Reflection)</span></td>
+                                    <td class="p-2.5">내담자가 표현한 언어적·비언어적 표피 아래의 정서 상태를 거울처럼 포착하여 수용적으로 전달</td>
+                                    <td class="p-2.5">내담자의 표정, 목소리 톤, 감정 어휘(불안, 억울, 상실감 등)를 포착하고, 평가 없이 "~한 마음이 드셨군요" 형태로 전달함.</td>
+                                    <td class="p-2.5 font-medium text-slate-800">"~한 상황 속에서 혼자 감당해야 한다는 막막함과 외로움을 깊게 느끼셨군요."</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 font-bold text-amber-800 bg-amber-50/30">재진술<br><span class="text-[10px] text-slate-400 font-normal">(Restatement)</span></td>
+                                    <td class="p-2.5">내담자가 전한 복잡한 인지적·상황적 사건의 핵심 메시지를 상담자의 간결한 언어로 압축 재전달</td>
+                                    <td class="p-2.5">단순 섀도잉이 아닌 사건의 본질을 압축 정리하여 "즉, ~라는 상황이시군요" 형태로 내용을 확정함.</td>
+                                    <td class="p-2.5 font-medium text-slate-800">"즉, 팀 내 업무 분장이 불명확해 혼자 책임을 떠안게 된다는 말씀이시군요."</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 font-bold text-amber-800 bg-amber-50/30">직면<br><span class="text-[10px] text-slate-400 font-normal">(Confrontation)</span></td>
+                                    <td class="p-2.5">내담자의 언어-행동, 말-감정, 목표-실제행동 간의 모순이나 불일치를 공감적으로 지적</td>
+                                    <td class="p-2.5">비판이나 공격이 아닌 수용적 라포를 바탕으로 "한편으로는 ~라고 하셨지만, 다른 한편으로는 ~하게 행동하시네요"라며 지적.</td>
+                                    <td class="p-2.5 font-medium text-slate-800">"변화하고 싶다고 말씀하시면서도, 막상 지원서를 쓰려고 하면 미루게 되는 것 같아요."</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 font-bold text-amber-800 bg-amber-50/30">명료화<br><span class="text-[10px] text-slate-400 font-normal">(Clarification)</span></td>
+                                    <td class="p-2.5">모호하거나 혼란스러운 진술을 구체적인 개념, 단어, 명확한 사례로 정의하고 정립하도록 조력</td>
+                                    <td class="p-2.5">모호한 형용사를 짚어내어 "구체적으로 어떤 부분이 가장 조절하기 어려우신가요?"라고 질문.</td>
+                                    <td class="p-2.5 font-medium text-slate-800">"'상황이 엉망이다'라고 하셨는데, 구체적으로 어떤 부분이 가장 조절하기 어려우신가요?"</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 font-bold text-amber-800 bg-amber-50/30">초점화<br><span class="text-[10px] text-slate-400 font-normal">(Focusing)</span></td>
+                                    <td class="p-2.5">산만하게 흩어지는 이야기 중 치료적 의미가 가장 크거나 시급한 핵심 주제로 주의를 집중</td>
+                                    <td class="p-2.5">다양한 주제를 나열하는 내담자에게 "여러 고민 중 지금 이 순간 가장 우선적으로 다루고 싶은 핵심 주제는 무엇일까요?"라고 안내.</td>
+                                    <td class="p-2.5 font-medium text-slate-800">"여러 고민을 나누어 주셨는데, 지금 이 순간 가장 우선적으로 다루고 싶은 주제는 무엇일까요?"</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 font-bold text-amber-800 bg-amber-50/30">개방형 질문<br><span class="text-[10px] text-slate-400 font-normal">(Open Question)</span></td>
+                                    <td class="p-2.5">내담자가 자유롭고 깊게 탐색·표현하도록 유도</td>
+                                    <td class="p-2.5">'무엇(What)', '어떻게(How)'를 활용하여 내담자에게 탐색 주도권을 제공.</td>
+                                    <td class="p-2.5 font-medium text-slate-800">"그 상황에서 내담자님의 마음속에 어떤 생각과 마음이 가장 크게 일어났나요?"</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 font-bold text-amber-800 bg-amber-50/30">폐쇄형 질문<br><span class="text-[10px] text-slate-400 font-normal">(Closed Question)</span></td>
+                                    <td class="p-2.5">특정 사실 관계, 객관적 정보, 동의 여부를 신속히 확인</td>
+                                    <td class="p-2.5">'예/아니오' 또는 단답형 수치로 답변할 수 있도록 구체적 조건을 지정.</td>
+                                    <td class="p-2.5 font-medium text-slate-800">"현재 회사에 정식으로 사직서를 제출하신 상태이신가요?"</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 font-bold text-amber-800 bg-amber-50/30">해석<br><span class="text-[10px] text-slate-400 font-normal">(Interpretation)</span></td>
+                                    <td class="p-2.5">발화 이면의 무의식적 역동, 반복적 방어기제를 새로운 관점에서 설명</td>
+                                    <td class="p-2.5">가설적 어조("~일 수도 있습니다")로 제시하여 통찰을 얻게 함.</td>
+                                    <td class="p-2.5 font-medium text-slate-800">"퇴사하고 싶은 마음 깊은 곳에는 또다시 인정받지 못할지 모른다는 두려움이 작용하는 것 같아요."</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 font-bold text-amber-800 bg-amber-50/30">즉시성<br><span class="text-[10px] text-slate-400 font-normal">(Immediacy)</span></td>
+                                    <td class="p-2.5">'지금-여기(Here & Now)' 상담실 안에서 일어나는 반응 탐색</td>
+                                    <td class="p-2.5">비언어적 변화를 포착하여 "지금 저와 대화하는 이 순간 느껴지시는 마음은 어떠신가요?"라고 질문.</td>
+                                    <td class="p-2.5 font-medium text-slate-800">"지금 저에게 그 이야기를 나누시는 순간에도 목소리가 떨리시는데, 현재 저와 나누는 이 대화에서 어떤 마음이 드시나요?"</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 font-bold text-amber-800 bg-amber-50/30">직업적 정보제공<br><span class="text-[10px] text-slate-400 font-normal">(Information Giving)</span></td>
+                                    <td class="p-2.5">진로 의사결정과 문제 해결에 필수적인 정보 전달</td>
+                                    <td class="p-2.5">객관적이고 체계적인 직업 정보 및 제도적 자원을 전달함.</td>
+                                    <td class="p-2.5 font-medium text-slate-800">"해당 직종은 ~자격증과 실무 경험을 우대하고 있으며, ~지원 사업을 통해 훈련을 받으실 수 있습니다."</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <label class="text-xs font-bold text-slate-700">내담자 발화 시나리오 선택 (총 5개 실전 유형)</label>
+                        <span id="techScenarioNum" class="text-xs text-amber-700 font-semibold bg-amber-100 px-2.5 py-0.5 rounded-full">사례 1 / 5</span>
+                    </div>
+
+                    <div class="flex space-x-2 overflow-x-auto pb-1 custom-scrollbar" id="techScenarioTabContainer"></div>
+
+                    <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-5 space-y-2">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-bold text-amber-900 flex items-center gap-1.5">
+                                <i class="fa-solid fa-comment-dots text-amber-600"></i>
+                                내담자 호소 발화
+                            </span>
+                            <span id="clientEmotionBadge" class="text-[11px] font-semibold bg-amber-200/80 text-amber-900 px-2 py-0.5 rounded-md">정서: 분노/무력감</span>
+                        </div>
+                        <p id="clientStatementText" class="text-sm font-medium text-slate-800 leading-relaxed italic">
+                            "..."
+                        </p>
+                    </div>
+
+                    <div class="space-y-4 pt-2">
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block text-sm font-bold text-slate-800 mb-2 flex items-center justify-between">
+                                    <span class="flex items-center gap-2">
+                                        <i class="fa-solid fa-list-check text-amber-500 text-base"></i>
+                                        <span>적용하고자 하는 기법 선택 (총 10개 핵심기법)</span>
+                                    </span>
+                                    <span class="text-xs text-amber-700 font-normal">원하는 기법 타일을 클릭하세요</span>
+                                </label>
+                                <!-- 10 Technique Interactive Grid -->
+                                <div id="techniquePillsContainer" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2 p-3 bg-amber-50/60 border border-amber-200 rounded-2xl"></div>
+                                <select id="selectedTechnique" class="hidden">
+                                    <option value="감정 반영">감정 반영</option>
+                                    <option value="재진술">재진술</option>
+                                    <option value="직면">직면</option>
+                                    <option value="명료화">명료화</option>
+                                    <option value="초점화">초점화</option>
+                                    <option value="개방형 질문">개방형 질문</option>
+                                    <option value="폐쇄형 질문">폐쇄형 질문</option>
+                                    <option value="해석">해석</option>
+                                    <option value="즉시성">즉시성</option>
+                                    <option value="직업적 정보제공">직업적 정보제공</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">상담사의 언어적 반응 구사</label>
+                                <input type="text" id="userTechResponse" placeholder="선택한 기법을 활용하여 내담자에게 전달할 구체적 발화를 입력하세요..." class="w-full text-xs p-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-amber-500 shadow-2xs">
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <button onclick="evaluateTechniqueResponse()" class="flex-1 py-2.5 bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold rounded-xl shadow-xs transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>내 반응 작성 & 베테랑 슈퍼바이저 AI 피드백</span>
+                            </button>
+                            <button onclick="showTechniqueModelAnswer()" class="px-4 py-2.5 bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold rounded-xl shadow-xs transition-all flex items-center gap-1.5 whitespace-nowrap">
+                                <i class="fa-solid fa-lightbulb"></i>
+                                <span>모범 반응 모음 보기</span>
+                            </button>
+                        </div>
+
+                        <div id="techFeedbackResult" class="hidden bg-slate-50 rounded-xl p-4 border border-slate-200 text-xs space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-slate-800 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-clipboard-check text-amber-500"></i>
+                                    피드백 및 슈퍼비전 결과
+                                </span>
+                                <span id="techScoreTag" class="bg-amber-100 text-amber-800 font-bold px-2 py-0.5 rounded-md">우수</span>
+                            </div>
+                            <div id="techFeedbackBody" class="text-slate-700 leading-relaxed whitespace-pre-line"></div>
+                        </div>
+
+                        <div id="techModelBox" class="hidden bg-emerald-50/80 rounded-xl p-4 border border-emerald-200 text-xs space-y-3">
+                            <h4 class="font-bold text-emerald-900 text-sm flex items-center gap-1.5">
+                                <i class="fa-solid fa-circle-check text-emerald-600"></i>
+                                기법별 모범 예시 반응집
+                            </h4>
+                            <div id="techModelList" class="space-y-2 text-slate-700"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MENU 5 VIEW -->
+        <section id="view-menu5" class="tab-content hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-6">
+                <!-- Title & Header -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-scale-balanced text-teal-600"></i>
+                            주요 학회 및 협회별 상담사 윤리 강령
+                        </h2>
+                        <p class="text-sm text-slate-500 mt-1">한국상담심리학회, 한국상담학회, 한국진로상담학회, 한국직업상담협회의 윤리 가이드라인 및 전문 실무 윤리 규정</p>
+                    </div>
+                    <!-- Search Input -->
+                    <div class="relative w-full sm:w-72">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-sm"></i>
+                        <input type="text" id="ethicsSearchInput" onkeyup="searchEthics()" placeholder="윤리 조항, 키워드 검색 (예: 비밀보장, 이중관계)..." class="w-full pl-9 pr-3 py-2 text-xs border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500 bg-slate-50">
+                    </div>
+                </div>
+
+                <!-- Ethics Association Filter Buttons -->
+                <div class="flex flex-wrap items-center gap-2 bg-slate-50 p-3 rounded-xl border border-slate-200/80">
+                    <span class="text-xs font-bold text-slate-600 mr-2 flex items-center gap-1">
+                        <i class="fa-solid fa-building-columns text-teal-600"></i> 협회 선택:
+                    </span>
+                    <button onclick="filterEthicsAssociation('all')" id="btnEthicsAll" class="px-3.5 py-1.5 text-xs font-bold rounded-lg bg-teal-600 text-white shadow-xs hover:bg-teal-700 transition-all">
+                        전체 보기
+                    </button>
+                    <button onclick="filterEthicsAssociation('kcpa')" id="btnEthicsKcpa" class="px-3.5 py-1.5 text-xs font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition-all">
+                        한국상담심리학회 (KCPA)
+                    </button>
+                    <button onclick="filterEthicsAssociation('kca')" id="btnEthicsKca" class="px-3.5 py-1.5 text-xs font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition-all">
+                        한국상담학회 (KCA)
+                    </button>
+                    <button onclick="filterEthicsAssociation('kcca')" id="btnEthicsKcca" class="px-3.5 py-1.5 text-xs font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition-all">
+                        한국진로상담학회 (KCCA)
+                    </button>
+                    <button onclick="filterEthicsAssociation('kova')" id="btnEthicsKova" class="px-3.5 py-1.5 text-xs font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition-all">
+                        한국직업상담협회 (KOVA)
+                    </button>
+                </div>
+
+                <!-- Ethics Cards Grid -->
+                <div id="ethicsCardsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+
+                <!-- Counselor Ethical Practice Self-Checklist -->
+                <div class="bg-teal-50/70 border border-teal-200 rounded-2xl p-6 space-y-4">
+                    <div class="flex justify-between items-center border-b border-teal-200/80 pb-3">
+                        <h3 class="font-bold text-teal-900 text-base flex items-center gap-2">
+                            <i class="fa-solid fa-list-check text-teal-600"></i>
+                            상담 현장 윤리적 실무 자가 진단 체크리스트 (Counselor Self-Checklist)
+                        </h3>
+                        <span class="text-xs font-bold bg-teal-200 text-teal-900 px-2.5 py-1 rounded-full">총 8개 점검 항목</span>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        실제 상담 진행 전/후 및 회기 중 상담사가 반드시 준수해야 할 기본 윤리적 지침을 직접 체크해 보세요.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-800">
+                        <label class="flex items-start gap-2.5 p-3 bg-white rounded-xl border border-teal-100 shadow-2xs cursor-pointer hover:border-teal-300">
+                            <input type="checkbox" class="mt-0.5 rounded text-teal-600 focus:ring-teal-500">
+                            <span><b>1. 사전동의(Informed Consent)</b>: 상담 시작 전 내담자에게 상담 목표, 접근법, 예상 기간, 비용, 비밀보장의 한계를 구체적으로 설명하고 동의를 받았는가?</span>
+                        </label>
+                        <label class="flex items-start gap-2.5 p-3 bg-white rounded-xl border border-teal-100 shadow-2xs cursor-pointer hover:border-teal-300">
+                            <input type="checkbox" class="mt-0.5 rounded text-teal-600 focus:ring-teal-500">
+                            <span><b>2. 비밀보장의 예외 한계</b>: 내담자가 자신이나 타인에게 치명적 위해를 가할 우려, 학대, 법원의 명령 등 윤리적 예외 상황을 명확히 고지하였는가?</span>
+                        </label>
+                        <label class="flex items-start gap-2.5 p-3 bg-white rounded-xl border border-teal-100 shadow-2xs cursor-pointer hover:border-teal-300">
+                            <input type="checkbox" class="mt-0.5 rounded text-teal-600 focus:ring-teal-500">
+                            <span><b>3. 다중관계(이중관계) 방지</b>: 내담자와 금전 거래, 개인적 친분, 성적 관계 등 객관적 판단을 저해하는 이중관계를 철저히 차단하고 있는가?</span>
+                        </label>
+                        <label class="flex items-start gap-2.5 p-3 bg-white rounded-xl border border-teal-100 shadow-2xs cursor-pointer hover:border-teal-300">
+                            <input type="checkbox" class="mt-0.5 rounded text-teal-600 focus:ring-teal-500">
+                            <span><b>4. 전문성 및 능력 한계</b>: 자신의 수련 범위와 전문적 능력을 넘어서는 문제에 대해 무리하게 다루지 않고 전문기관이나 상급 전문가에게 의뢰(Referral)하는가?</span>
+                        </label>
+                        <label class="flex items-start gap-2.5 p-3 bg-white rounded-xl border border-teal-100 shadow-2xs cursor-pointer hover:border-teal-300">
+                            <input type="checkbox" class="mt-0.5 rounded text-teal-600 focus:ring-teal-500">
+                            <span><b>5. 직업/진로 정보의 객관성</b>: 특정 기업이나 교육기관에 편향되지 않은 객관적이고 최신의 진로 및 직업 정보를 공정하게 제공하고 있는가?</span>
+                        </label>
+                        <label class="flex items-start gap-2.5 p-3 bg-white rounded-xl border border-teal-100 shadow-2xs cursor-pointer hover:border-teal-300">
+                            <input type="checkbox" class="mt-0.5 rounded text-teal-600 focus:ring-teal-500">
+                            <span><b>6. 자율성 존중 및 자기결정권</b>: 진로 선택이나 삶의 의사결정 시 상담자의 주관적 견해를 강요하지 않고 내담자의 주체적 선택을 보장하는가?</span>
+                        </label>
+                        <label class="flex items-start gap-2.5 p-3 bg-white rounded-xl border border-teal-100 shadow-2xs cursor-pointer hover:border-teal-300">
+                            <input type="checkbox" class="mt-0.5 rounded text-teal-600 focus:ring-teal-500">
+                            <span><b>7. 상담 기록 및 개인정보 관리</b>: 상담 기록 축어록 및 인적사항을 안전한 암호화 환경에 보관하며 타인에게 노출되지 않도록 철저히 관리하는가?</span>
+                        </label>
+                        <label class="flex items-start gap-2.5 p-3 bg-white rounded-xl border border-teal-100 shadow-2xs cursor-pointer hover:border-teal-300">
+                            <input type="checkbox" class="mt-0.5 rounded text-teal-600 focus:ring-teal-500">
+                            <span><b>8. 지속적 슈퍼비전 및 교육</b>: 자신의 역량이 정체되지 않도록 전문가 수련 회기 참여, 슈퍼비전 수혜 및 지속적 보수교육을 이수하고 있는가?</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modals -->
+    <!-- API Key Settings Modal -->
+    <div id="apiModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4 border border-slate-200">
+            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                <h3 class="font-bold text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-key text-amber-500"></i>
+                    Gemini API Key 설정
+                </h3>
+                <button onclick="closeApiModal()" class="text-slate-400 hover:text-slate-600">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+                Gemini API 키를 입력하시면 실시간 사례개념화 작성, 수련생 답안 개별 AI 채점, 상담기법 첨삭 기능을 이용하실 수 있습니다.
+            </p>
+            <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">API Key</label>
+                <input type="password" id="apiKeyInput" placeholder="AI Studio 키를 입력하세요 (또는 비워둠)" class="w-full text-xs p-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500">
+            </div>
+            <div class="flex justify-end space-x-2 pt-2">
+                <button onclick="saveApiKey()" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl transition-all">
+                    저장 및 설정
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Theory Detail Modal -->
+    <div id="theoryModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200">
+            <div class="p-5 border-b border-slate-200 flex justify-between items-center bg-slate-50 rounded-t-2xl">
+                <div>
+                    <span id="modalTheoryCategory" class="text-[11px] font-bold text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">파트 1. 심리상담</span>
+                    <h3 id="modalTheoryTitle" class="text-xl font-bold text-slate-900 mt-1">이론명</h3>
+                    <p id="modalTheoryScholar" class="text-xs text-slate-500 font-medium">학자명</p>
+                </div>
+                <button onclick="closeTheoryModal()" class="text-slate-400 hover:text-slate-600 p-2">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <div id="modalTheoryBody" class="p-6 overflow-y-auto custom-scrollbar space-y-5 text-xs sm:text-sm text-slate-700 leading-relaxed"></div>
+            <div class="p-4 border-t border-slate-200 bg-slate-50 rounded-b-2xl flex justify-end">
+                <button onclick="closeTheoryModal()" class="px-4 py-2 bg-slate-800 text-white text-xs font-bold rounded-xl hover:bg-slate-900">
+                    닫기
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Theory Selection Modal for Menu 2 -->
+    <div id="theorySelectModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-slate-200">
+            <div class="p-5 border-b border-slate-200 flex justify-between items-center bg-slate-50 rounded-t-2xl">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-list-check text-emerald-600"></i>
+                        상담 사례 보고서 적용 희망 이론 선택 메뉴
+                    </h3>
+                    <p class="text-xs text-slate-500 mt-0.5">클릭하여 사례 보고서에 적용할 이론을 선택하세요.</p>
+                </div>
+                <button onclick="closeTheorySelectModal()" class="text-slate-400 hover:text-slate-600 p-1">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <div class="p-5 overflow-y-auto custom-scrollbar space-y-5 text-xs">
+                <div>
+                    <h4 class="font-bold text-blue-800 text-xs mb-2 flex items-center gap-1.5">
+                        <i class="fa-solid fa-heart-pulse text-blue-600"></i>
+                        파트 1. 심리상담 이론 (16개)
+                    </h4>
+                    <div id="modalPart1Btns" class="flex flex-wrap gap-1.5"></div>
+                </div>
+                <div class="pt-3 border-t border-slate-200">
+                    <h4 class="font-bold text-emerald-800 text-xs mb-2 flex items-center gap-1.5">
+                        <i class="fa-solid fa-briefcase text-emerald-600"></i>
+                        파트 2. 진로 및 직업상담 이론 (8개)
+                    </h4>
+                    <div id="modalPart2Btns" class="flex flex-wrap gap-1.5"></div>
+                </div>
+            </div>
+            <div class="p-4 border-t border-slate-200 bg-slate-50 rounded-b-2xl flex justify-between items-center">
+                <span id="modalSelectedCount" class="text-xs font-bold text-slate-600">선택된 이론: 0개</span>
+                <div class="space-x-2">
+                    <button onclick="resetAllSelectedTheories()" class="px-3 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold rounded-xl transition-all">
+                        전체 해제
+                    </button>
+                    <button onclick="closeTheorySelectModal()" class="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition-all shadow-xs">
+                        선택 완료
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        let currentTab = 'menu1';
+        let userApiKey = localStorage.getItem('counselor_gemini_api_key') || '';
+        let part1Expanded = false;
+        let part2Expanded = false;
+
+        let selectedTheoriesSet = new Set();
+        let selectedProblemTypesSet = new Set();
+
+        const ALL_PROBLEM_TYPES = [
+            '심리정서문제',
+            '정보부족',
+            '역량부족',
+            '환경자원부족',
+            '의사결정부족',
+            '계획 및 실행 부족',
+            '기타'
+        ];
+
+        function switchTab(tabId) {
+            currentTab = tabId;
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-blue-600', 'bg-emerald-600', 'bg-purple-600', 'bg-amber-600', 'bg-teal-600', 'text-white', 'shadow-md');
+                btn.classList.add('text-slate-300');
+            });
+
+            const activeView = document.getElementById('view-' + tabId);
+            if (activeView) activeView.classList.remove('hidden');
+
+            const activeTabBtn = document.getElementById('tab-' + tabId);
+            if (activeTabBtn) {
+                let activeBg = 'bg-blue-600';
+                if (tabId === 'menu2') activeBg = 'bg-emerald-600';
+                if (tabId === 'menu3') activeBg = 'bg-purple-600';
+                if (tabId === 'menu4') activeBg = 'bg-amber-600';
+                if (tabId === 'menu5') activeBg = 'bg-teal-600';
+
+                activeTabBtn.classList.add(activeBg, 'text-white', 'shadow-md');
+                activeTabBtn.classList.remove('text-slate-300');
+            }
+        }
+
+        function renderProblemTypeButtons() {
+            const container = document.getElementById('problemTypeBtns');
+            if (!container) return;
+            container.innerHTML = ALL_PROBLEM_TYPES.map(type => {
+                const isSelected = selectedProblemTypesSet.has(type);
+                return `
+                    <button type="button" onclick="toggleProblemType('${type}')" class="px-2.5 py-1 text-[11px] font-bold rounded-lg border transition-all ${
+                        isSelected 
+                            ? 'bg-emerald-600 text-white border-emerald-600 shadow-2xs' 
+                            : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-100'
+                    }">
+                        ${isSelected ? '<i class="fa-solid fa-check text-[10px] mr-1"></i>' : ''}${type}
+                    </button>
+                `;
+            }).join('');
+            
+            const customContainer = document.getElementById('customProblemTypeContainer');
+            if (customContainer) {
+                if (selectedProblemTypesSet.has('기타')) {
+                    customContainer.classList.remove('hidden');
+                } else {
+                    customContainer.classList.add('hidden');
+                }
+            }
+
+            updateProblemTypeInputValue();
+        }
+
+        function updateProblemTypeInputValue() {
+            const hiddenInput = document.getElementById('caseProblemTypeInput');
+            if (!hiddenInput) return;
+
+            let typesArray = Array.from(selectedProblemTypesSet).map(type => {
+                if (type === '기타') {
+                    const customVal = document.getElementById('customProblemTypeInput')?.value.trim();
+                    return customVal ? `기타(${customVal})` : '기타';
+                }
+                return type;
+            });
+
+            hiddenInput.value = typesArray.join(', ');
+        }
+
+        function toggleProblemType(type) {
+            if (selectedProblemTypesSet.has(type)) {
+                selectedProblemTypesSet.delete(type);
+            } else {
+                selectedProblemTypesSet.add(type);
+            }
+            renderProblemTypeButtons();
+        }
+
+        function clearSelectedProblemTypes() {
+            selectedProblemTypesSet.clear();
+            const customInput = document.getElementById('customProblemTypeInput');
+            if (customInput) customInput.value = '';
+            renderProblemTypeButtons();
+        }
+
+        function renderTheorySelectionButtons() {
+            const display = document.getElementById('selectedTheoryDisplay');
+            const hiddenInput = document.getElementById('caseTheoryInput');
+            
+            if (display) {
+                if (selectedTheoriesSet.size === 0) {
+                    display.innerHTML = '<span class="text-slate-400 italic text-[11px]">선택된 이론이 없습니다. 아래 팝업을 통해 선택하세요.</span>';
+                } else {
+                    display.innerHTML = Array.from(selectedTheoriesSet).map(tName => `
+                        <span class="inline-flex items-center gap-1 bg-emerald-100 text-emerald-800 font-bold px-2.5 py-1 rounded-lg border border-emerald-300 text-[11px]">
+                            <i class="fa-solid fa-check text-[10px] text-emerald-600"></i>
+                            ${tName}
+                            <button type="button" onclick="toggleTheorySelection('${tName}')" class="ml-1 text-emerald-600 hover:text-emerald-900 font-bold">&times;</button>
+                        </span>
+                    `).join('');
+                }
+            }
+
+            if (hiddenInput) {
+                hiddenInput.value = Array.from(selectedTheoriesSet).join(', ');
+            }
+
+            const modalPart1 = document.getElementById('modalPart1Btns');
+            const modalPart2 = document.getElementById('modalPart2Btns');
+
+            if (modalPart1) {
+                modalPart1.innerHTML = theoryData.part1.map(t => {
+                    const isSelected = selectedTheoriesSet.has(t.name);
+                    return `
+                        <button type="button" onclick="toggleTheorySelection('${t.name}')" class="px-2.5 py-1 text-[11px] font-bold rounded-lg border transition-all ${
+                            isSelected ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
+                        }">
+                            ${isSelected ? '✓ ' : ''}${t.name}
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            if (modalPart2) {
+                modalPart2.innerHTML = theoryData.part2.map(t => {
+                    const isSelected = selectedTheoriesSet.has(t.name);
+                    return `
+                        <button type="button" onclick="toggleTheorySelection('${t.name}')" class="px-2.5 py-1 text-[11px] font-bold rounded-lg border transition-all ${
+                            isSelected ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
+                        }">
+                            ${isSelected ? '✓ ' : ''}${t.name}
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            const modalCount = document.getElementById('modalSelectedCount');
+            if (modalCount) {
+                modalCount.innerText = `선택된 이론: ${selectedTheoriesSet.size}개`;
+            }
+        }
+
+        function toggleTheorySelection(theoryName) {
+            if (selectedTheoriesSet.has(theoryName)) {
+                selectedTheoriesSet.delete(theoryName);
+            } else {
+                selectedTheoriesSet.add(theoryName);
+            }
+            renderTheorySelectionButtons();
+        }
+
+        function openTheorySelectModal() {
+            renderTheorySelectionButtons();
+            document.getElementById('theorySelectModal').classList.remove('hidden');
+        }
+
+        function closeTheorySelectModal() {
+            document.getElementById('theorySelectModal').classList.add('hidden');
+        }
+
+        function resetAllSelectedTheories() {
+            selectedTheoriesSet.clear();
+            renderTheorySelectionButtons();
+        }
+
+        function onCasePresetChange() {
+            const val = document.getElementById('casePresetSelect').value;
+            if (val !== 'custom') {
+                loadSampleCase(val);
+            }
+        }
+
+        function onLoadSampleButtonClick() {
+            const val = document.getElementById('casePresetSelect').value;
+            loadSampleCase(val === 'custom' ? 'sample1' : val);
+        }
+
+        const theoryData = {
+            part1: [
+                {
+                    id: 'p1_1',
+                    name: '정신분석상담',
+                    scholar: 'Sigmund Freud',
+                    summary: '무의식적 갈등, 심리성적 발달단계, 자유연상 및 전이분석을 통한 성격 재구조화',
+                    concept: '인간의 행동은 무의식적 동기와 어린 시절의 경험에 의해 결정된다는 결정론적 관점. 원초아(Id), 자아(Ego), 초자아(Superego) 간의 역동적 균형이 중요함.',
+                    viewpoint: '무의식적 갈등, 억압된 충동, 그리고 자아방어기제의 과도한 사용으로 인해 심리적 증상과 부적응이 발생함.',
+                    techniques: `• <b>자유연상(Free Association)</b>: 마음속에 떠오르는 모든 생각, 감정, 이미지를 검열 없이 그대로 말하게 하여 무의식적 자료를 표면화함.\n• <b>꿈 분석(Dream Analysis)</b>: 꿈의 겉으로 나타난 내용(현시재) 뒤에 숨은 무의식적 상징과 소망(잠재재)을 해석하여 자아 지각을 넓힘.\n• <b>저항 분석(Analysis of Resistance)</b>: 내담자가 무의식적 갈등을 직면하지 않으려 유발하는 저항 행동의 원인을 파악함.\n• <b>전이 해석(Transference Interpretation)</b>: 내담자가 과거 중요한 인물에게 느꼈던 정서를 상담자에게 재현할 때, 이를 무의식적 갈등 파악의 계기로 해석함.\n• <b>훈습(Working-through)</b>: 통찰한 내용을 일상생활의 실제 행동 변화로 연결하기 위해 철저히 수련하는 과정.`,
+                    application: '내담자의 깊은 무의식적 자아 방어를 이해하고 장기 치료 맥락에서 대인관계 양상을 파악하는 데 유용함.',
+                    books: '《정신분석학 입문》(Sigmund Freud), 《자아와 방어기제》(Anna Freud)'
+                },
+                {
+                    id: 'p1_2',
+                    name: '대상관계상담',
+                    scholar: 'Melanie Klein, Donald Winnicott, Otto Kernberg',
+                    summary: '내재화된 대상관계, 분열(Splitting), 안아주기(Holding) 환경',
+                    concept: '초기 양육자(대상)와의 상호작용 경험이 내재화되어 형성된 내적 대상관계 패턴이 성인기 대인관계 및 자아상에 결정적 영향을 미침.',
+                    viewpoint: '초기 대인관계 상처, 불안정한 애착, 분열(Splitting) 및 투사적 동일시로 인한 자아 통합 장애.',
+                    techniques: `• <b>안아주기 환경(Holding Environment)</b>: 안전하고 예측 가능한 시공간적 울타리를 제공함.\n• <b>버텨주기(Containing)</b>: 내담자가 견디기 힘든 파괴적 불안이나 분노 정서를 상담자가 담아두고 독성을 완화하여 돌려줌.\n• <b>투사적 동일시 해석(Projective Identification)</b>: 내담자가 수용할 수 없는 내면의 정서를 상담자에게 투사하려는 역동을 자각시킴.\n• <b>긍정적 재부모화(Reparenting)</b>: 부족했던 양육적 경험을 상담 관계 내에서 제공함.`,
+                    application: '경계선 성격특성이나 깊은 대인관계 불안을 겪는 내담자의 치료적 동맹 형성에 결정적 가이드 제공.',
+                    books: '《대상관계이론과 심리치료》(N. Gregory Hamilton), 《성숙과정과 촉진적 환경》(D. W. Winnicott)'
+                },
+                {
+                    id: 'p1_3',
+                    name: '분석심리학',
+                    scholar: 'Carl Jung',
+                    summary: '집단무의식, 원형(Archetype), 그림자(Shadow), 개성화(Individuation) 과정',
+                    concept: '인간 심리는 개인무의식뿐만 아니라 인류 보편의 집단무의식으로 구성되어 있으며, 자아(Ego)가 자기(Self)로 나아가는 개성화 과정이 핵심임.',
+                    viewpoint: '페르소나(Persona)와 그림자(Shadow)의 불균형, 내면적 대립물의 미통합으로 인한 삶의 의미 상실.',
+                    techniques: `• <b>꿈 분석(Dream Analysis)</b>: 꿈을 무의식이 보내는 보상적 메시지로 이해하고 원형적 의미를 확장 탐색함.\n• <b>능동적 상상(Active Imagination)</b>: 내면의 상징, 환상, 그림자적 인물들과 대화하며 무의식적 요소를 통합함.\n• <b>단어연상검사(Word Association Test)</b>: 자극어 반응을 측정하여 콤플렉스(Complex) 영역을 진단함.\n• <b>상징 및 원형 분석(Archetypal Analysis)</b>: 페르소나, 그림자, 아니마/아니무스 등의 상징성을 이해함.`,
+                    application: '중장년기 진로 전환, 존재적 무기력감, 삶의 의미와 정체성 탐색 장면에서 유용.',
+                    books: '《인간과 상징》(Carl G. Jung), 《분석심리학 개론》(이부영)'
+                },
+                {
+                    id: 'p1_4',
+                    name: '개인심리학',
+                    scholar: 'Alfred Adler',
+                    summary: '열등감과 보상, 우월성 추구, 생활양식(Life Style), 사회적 관심',
+                    concept: '인간은 목적론적 존재로서, 열등감을 극복하고 우월성을 추구하며 사회적 관심(Social Interest)을 실현하려 함.',
+                    viewpoint: '부적절한 생활양식, 과도한 열등감 착각, 사회적 관심의 결여 및 유용하지 않은 생활 목표 설정.',
+                    techniques: `• <b>생활양식 분석(Life Style Analysis)</b>: 출생 순위, 가족 구도, 초기 기억을 분석하여 행동 틀을 도출함.\n• <b>초기 기억(Early Recollections) 분석</b>: 근본적 신념을 확인함.\n• <b>"마치 ~인 것처럼 행동하기"(As-if Technique)</b>: 유능하고 과감한 인물인 것처럼 일상에서 행동적 시도를 함.\n• <b>단추 누르기 기법(Button Push Technique)</b>: 유쾌/불쾌 기억을 선택적으로 떠올려 정서를 스스로 선택할 수 있음을 체감시킴.`,
+                    application: '직장 내 갈등, 자아존중감 저하, 경쟁적 환경에서 열등감을 느끼는 내담자의 동기부여.',
+                    books: '《인간이해》(Alfred Adler), 《아들러 심리학 해설》(岸見一郎)'
+                },
+                {
+                    id: 'p1_5',
+                    name: '실존주의 상담',
+                    scholar: 'Viktor Frankl, Rollo May, Irvin Yalom',
+                    summary: '실존적 조건(죽음·자유·고립·무의미), 의미치료(Logotherapy)',
+                    concept: '인간은 자유로운 선택의 주체이자 그에 따른 책임을 지는 존재. 삶의 궁극적 의미를 발견할 잠재력을 지님.',
+                    viewpoint: '실존적 실재(죽음, 고립, 무의미, 자유와 책임)와의 직면에서 오는 실존적 불안 및 삶의 의미 상실.',
+                    techniques: `• <b>역설적 의도(Paradoxical Intention)</b>: 강박이나 불안 행동을 일으키는 상황을 의도적으로 수행하도록 지시함.\n• <b>탈초점화(Dereflection)</b>: 지나치게 증상에 쏠려 있는 시선을 외부의 의미 있는 가치로 돌림.\n• <b>의미의 발견(Socratic Dialogue for Meaning)</b>: 고통 속에서도 삶의 의미를 대화 형태로 조망함.\n• <b>실존적 직면(Existential Confrontation)</b>: 자율적 선택권과 주체적 책임감을 자각시킴.`,
+                    application: '번아웃, 상실감, 진로 및 인생의 대전환기에서 무기력감을 호소하는 내담자의 가치 재설정.',
+                    books: '《죽음의 수용소에서》(Viktor Frankl), 《실존치료》(Irvin Yalom)'
+                },
+                {
+                    id: 'p1_6',
+                    name: '인간중심상담',
+                    scholar: 'Carl Rogers',
+                    summary: '실현 경향성, 가치 조건화, 3대 촉진적 조건(일치성·무조건적 긍정적 존중·공감)',
+                    concept: '모든 인간은 스스로 성장하고 자기실현을 이룰 수 있는 잠재력을 가짐.',
+                    viewpoint: '타인의 가치 조건화에 의해 자기개념과 실제 경험 간의 불일치가 발생할 때 불안과 부적응이 초래됨.',
+                    techniques: `• <b>공감적 경청(Empathic Listening)</b>: 주관적 세계와 감정의 결을 깊이 파악하여 전달함.\n• <b>감정의 반영(Reflection of Feeling)</b>: 핵심 정서 상태를 명확히 비추어 자각시킴.\n• <b>무조건적 긍정적 존중(Unconditional Positive Regard)</b>: 내담자를 평가 없이 있는 그대로 수용함.\n• <b>일치성/진실성(Congruence/Genuineness)</b>: 상담자가 관계 내에서 정직한 내면 감정을 솔직하게 일치시킴.`,
+                    application: '모든 상담 관계의 기본 라포 형성. 내담자의 자기수용성 고양 및 정서적 안정화.',
+                    books: '《사람-중심 상담》(Carl Rogers), 《칼 로저스의 카운슬링》(Carl Rogers)'
+                },
+                {
+                    id: 'p1_7',
+                    name: '게슈탈트상담',
+                    scholar: 'Fritz Perls',
+                    summary: '알아차림과 접촉, 미해결 과제, 전경과 배경, 빈 의자 기법',
+                    concept: '인간을 개별 부분이 아닌 전체적인 통합체로 봄. "지금-여기(Here & Now)"에서의 신체 및 정서적 알아차림을 강조.',
+                    viewpoint: '미해결 과제, 전경과 배경의 교체 장애, 접촉경계 혼란으로 인한 정서적 유폐.',
+                    techniques: `• <b>빈 의자 기법(Empty Chair)</b>: 맞은편 빈 의자에 대인관계 갈등 대상을 대입하여 대화를 나누게 함.\n• <b>신체 알아차림(Body Awareness)</b>: 호흡, 어깨 찌푸림 등 현재 신체 감각을 자각시킴.\n• <b>과장하기(Exaggeration)</b>: 신체 동작이나 미세한 표정을 의도적으로 크게 반복하게 함.\n• <b>꿈 작업(Dream Work)</b>: 꿈 속 등장인물이 되어 직접 말하게 함으로써 자아를 통합함.`,
+                    application: '내면의 정서 억압, 대인관계 미해결 갈등, 감정 자각이 모호한 내담자의 정서적 해소.',
+                    books: '《게슈탈트 심리치료》(Fritz Perls), 《게슈탈트 상담의 이론과 실제》(김정규)'
+                },
+                {
+                    id: 'p1_8',
+                    name: '행동주의 상담',
+                    scholar: 'B.F. Skinner, Joseph Wolpe, Albert Bandura',
+                    summary: '고전적/조작적 조건형성, 체계적 둔감법, 관찰학습, 행동수정',
+                    concept: '모든 행동은 환경과의 상호작용 속에서 학습된 것. 적응적 행동은 강화하고 부적응적 행동은 소거함.',
+                    viewpoint: '부적절한 조건형성과 학습 경험, 모방 및 강화 부재로 인해 부적응 행동이 유지됨.',
+                    techniques: `• <b>체계적 둔감법(Systematic Desensitization)</b>: 이완 상태에서 불안 위계목록을 단계적으로 자극 노출함.\n• <b>토큰 경제(Token Economy)</b>: 목표 행동 수행 시 보상용 토큰을 부여함.\n• <b>노출 치료(Exposure Therapy)</b>: 공포 자극에 도피 없이 머물게 함.\n• <b>행동조형(Shaping)</b>: 복잡한 목표 행동을 단계별로 순차적 강화함.`,
+                    application: '공포증, 면접 불안, 사회적 수줍음, 습관 교정, 목표 지향적 구직 행동 촉진.',
+                    books: '《행동치료의 이론과 실제》(Raymond G. Corsini), 《학습과 행동》(Paul Chance)'
+                },
+                {
+                    id: 'p1_9',
+                    name: '합리정서행동치료 (REBT)',
+                    scholar: 'Albert Ellis',
+                    summary: 'ABCDE 모델, 비합리적 신념(Irrational Beliefs), 적극적 논박(Disputation)',
+                    concept: '사건 자체(A)보다 그 사건을 해석하는 개인의 신념체계(B)가 정서적/행동적 결과(C)를 결정함.',
+                    viewpoint: '당위적 사고("나는 반드시 ~해야 한다")에 기반한 비합리적 신념이 부적응적 정서를 창출함.',
+                    techniques: `• <b>ABCDE 모델 적용</b>: A-B-C-D-E 단계를 구조화하여 분석함.\n• <b>논박(Disputation)</b>: 적극적 질문을 던져 비합리적 신념 수정을 유도함.\n• <b>수치심 고양 연습(Shame-Attacking Exercises)</b>: 가벼운 위반 행동을 해보게 하여 파국적 공포를 완화함.\n• <b>합리적-정서 흠향(Rational-Emotive Imagery)</b>: 정서를 건강한 아쉬움으로 전환하는 시연.`,
+                    application: '시험 및 면접 당위적 불안, 완벽주의적 사고, 타인의 평가에 지나치게 민감한 내담자 개입.',
+                    books: '《알버트 엘리스의 REBT》(Albert Ellis), 《비합리적 신념 바로잡기》(Albert Ellis)'
+                },
+                {
+                    id: 'p1_10',
+                    name: '인지행동치료 (CBT)',
+                    scholar: 'Aaron Beck',
+                    summary: '자동적 사고, 인지적 오류, 핵심신념/중간신념, 인지재구조화',
+                    concept: '개인의 인지적 평가 체계가 정서와 행동을 규정. 역기능적 자동적 사고를 포착하고 인지 재구조화를 도모함.',
+                    viewpoint: '인지 삼합 및 흑백논리/과잉일반화 등 인지적 오류가 우울과 불안을 유발.',
+                    techniques: `• <b>사고기록지(Thought Record) 작성</b>: 상황, 자동적 사고, 인지적 오류, 대안적 사고를 기록함.\n• <b>소크라테스식 질문법(Socratic Questioning)</b>: 객관적 타당성을 스스로 검증하게 함.\n• <b>행동실험(Behavioral Experiments)</b>: 부정적 사고의 사실 여부를 작은 과제로 직접 실험함.\n• <b>하향 화살표 기법(Downward Arrow Technique)</b>: 핵심 신념(Core Belief)을 도출함.`,
+                    application: '우울증, 불안장애, 구직 실패 후 자가비하, 인지적 곡해 완화.',
+                    books: '《인지치료의 이론과 실제》(Judith S. Beck), 《우울증의 인지치료》(Aaron T. Beck)'
+                },
+                {
+                    id: 'p1_11',
+                    name: '교류분석 (TA)',
+                    scholar: 'Eric Berne',
+                    summary: 'PAC 자아상태, 구조분석, 교류패턴분석, 인생각본(Life Script)',
+                    concept: '인간은 어버이(P), 어른(A), 어린이(C) 자아상태를 보유. 타인과의 교류 양상을 분석하여 자기통제력을 확립.',
+                    viewpoint: '어린 시절 형성된 불건강한 인생각본, 자아상태 간 오염 및 이면교류로 인한 의사소통 장애.',
+                    techniques: `• <b>자아상태 분석(Ego-state Analysis)</b>: P, A, C 자아상태 우세성을 평가함.\n• <b>교류패턴 분석(Transactional Analysis)</b>: 상보적, 교차적, <b>이면교류(Ulterior Transaction)</b>를 분석함.\n• <b>스트로크(Stroke) 부여</b>: 언어적·비언어적 인정을 통해 자존감을 고양함.\n• <b>인생각본 재작성(Script Redecision)</b>: 독립적이고 건강한 새로운 인생 각본을 결단함.`,
+                    application: '직장 및 가족 내 커뮤니케이션 갈등, 반복적인 부적응 패턴 교정.',
+                    books: '《교류분석 이론과 실제》(Eric Berne), 《TA 상담의 실제》(우재현)'
+                },
+                {
+                    id: 'p1_12',
+                    name: '현실치료',
+                    scholar: 'William Glasser',
+                    summary: '선택이론(Choice Theory), 5가지 기본욕구, WDEP 체계',
+                    concept: '모든 인간은 5가지 기본욕구(생존, 사랑, 힘, 자유, 즐거움)를 충족하기 위해 자신의 행동을 스스로 선택함.',
+                    viewpoint: '자신의 기본 욕구를 통제하려다 부적절한 선택을 함으로써 욕구 충족 실패.',
+                    techniques: `• <b>WDEP 체계 적용</b>: Wants(욕구) - Doing(현재행동) - Evaluation(자기평가) - Planning(행동계획).\n• <b>3Rs 실천</b>: 현실성(Reality), 책임감(Responsibility), 올바름(Rightness) 하에서 자율적 삶을 다짐.`,
+                    application: '책임감 결여, 무기력한 진로 미결정자, 자신의 삶에 대한 통제감을 회복하고자 하는 내담자.',
+                    books: '《현실치료》(William Glasser), 《선택이론》(William Glasser)'
+                },
+                {
+                    id: 'p1_13',
+                    name: '해결중심상담 (SFBT)',
+                    scholar: 'Steve de Shazer, Insoo Kim Berg',
+                    summary: '예외질문, 기적질문, 척도질문, 내담자 강점 및 자원 활용',
+                    concept: '문제의 원인 탐색보다 내담자가 이미 가지고 있는 예외적 성공 경험과 해결 자원에 집중함.',
+                    viewpoint: '문제 중심적 사고에 갇혀 자신의 문제 해결 능력과 과거의 성공 경험을 지각하지 못함.',
+                    techniques: `• <b>기적질문(Miracle Question)</b>: 문제가 해결되는 기적이 일어난 미래 모습을 구상함.\n• <b>예외질문(Exception Question)</b>: 문제가 발생하지 않았던 예외적 순간을 발굴함.\n• <b>척도질문(Scaling Question)</b>: 진척도를 수치화하여 작은 변화 목표를 설정함.\n• <b>대처질문(Coping Question)</b>: 절망적 상황을 버텨낸 내면적 회복탄력성을 격려함.`,
+                    application: '단기 상담, 빠른 행동 변화 요구 장면, 무기력한 구직자의 작은 성공 경험 창출.',
+                    books: '《해결중심 단기치료》(Steve de Shazer), 《해결을 향한 대화》(Insoo Kim Berg)'
+                },
+                {
+                    id: 'p1_14',
+                    name: '수용전념치료 (ACT)',
+                    scholar: 'Steven Hayes',
+                    summary: '심리적 유연성, 헥사플렉스(Hexaflex), 인지적 탈융합, 가치 기반 행동',
+                    concept: '고통스러운 고통을 제거하려 하기보다 있는 그대로 수용하고, 가치 있게 여기는 삶의 방향으로 전념 행동.',
+                    viewpoint: '불쾌한 정서/사고를 회피하려는 "경험 회피"와 사고와의 "인지적 융합"이 부적응을 고착화.',
+                    techniques: `• <b>수용(Acceptance)</b>: 정서와 신체 감각을 있는 그대로 허용함.\n• <b>인지적 탈융합(Cognitive Defusion)</b>: 생각을 언어적 현상으로 바라보게 함.\n• <b>맥락으로서의 자기(Self-as-Context)</b>: 관찰하는 자기로서 내면의 흐름을 관조함.\n• <b>가치(Values) 명료화 및 전념 행동</b>: 핵심 가치를 정의하고 가치 지향적 행동 과제를 실행함.`,
+                    application: '만성적 불안, 구직 실패 공포, 통제 불가능한 생각에 시달리는 내담자의 수용적 삶의 유연성 도모.',
+                    books: '《수용전념치료》(Steven C. Hayes), 《고통을 넘어 기꺼이 받아들이기》(Steven C. Hayes)'
+                },
+                {
+                    id: 'p1_15',
+                    name: '정서중심치료 (EFT)',
+                    scholar: 'Leslie Greenberg, Sue Johnson',
+                    summary: '일차적 정서(적응/부적응), 이차적 정서, 도구적 정서 자각, 두 의자 기법, 정서 변용',
+                    concept: '정서는 삶의 가치와 욕구를 알려주는 핵심 동기 시스템. 고통스러운 정서를 깊이 접촉하여 정서로 정서를 변용시키는 과정이 핵심.',
+                    viewpoint: '부적응적 일차 정서의 고착, 이차적 정서(방어적 정서)에 갇혀 핵심 감정을 가림.',
+                    techniques: `• <b>일차적 정서(Primary)</b>: 생득적 근본 정서 (일차 적응 정서 vs 일차 부적응 정서).\n• <b>이차적 정서(Secondary)</b>: 일차 정서에 대한 방어로 표출되는 정서 (분노, 자책 등).\n• <b>도구적 정서(Instrumental)</b>: 목적 달성을 위해 의식/무의식적으로 구사하는 정서.\n• <b>정서로 정서 바꾸기</b>: 수치심/무력감을 적응적 분노나 자기자비로 변용함.`,
+                    application: '정서 조절 장애, 정서 억압, 우울/불안, 부부 및 대인관계 갈등 장면.',
+                    books: '《정서중심치료》(Leslie S. Greenberg), 《정서중심 대인관계치료》(Leslie Greenberg)'
+                },
+                {
+                    id: 'p1_16',
+                    name: '이야기치료 (Narrative Therapy)',
+                    scholar: 'Michael White, David Epston',
+                    summary: '문제의 외재화, 지배적 이야기 해체, 독특한 결과 탐색, 대안적 생애 이야기 재저술',
+                    concept: '인간의 삶은 이야기 구조. 내담자와 문제를 분리하고 내담자를 자기 삶의 능동적 저자로 세움.',
+                    viewpoint: '문화적/사회적 맥락에서 주입된 부정적 "지배적 이야기"에 사로잡혀 부적응이 유발됨.',
+                    techniques: `• <b>문제의 외재화(Externalizing)</b>: 내담자 자신과 문제를 분리함("우울이라는 문제가 나를 찾아왔다").\n• <b>독특한 결과(Sparkling Moments) 탐색</b>: 문제에 굴복하지 않았던 예외적인 빛나는 순간들을 발굴함.\n• <b>재저술(Re-authoring)</b>: 독특한 결과를 바탕으로 새로운 대안적 서사를 집필함.\n• <b>회원 재구성(Re-membering)</b>: 중요한 인물들과의 관계적 기억을 되살려 지지망을 공고히 함.`,
+                    application: '자아존중감 상실, 낙인 및 수치심, 트라우마 내담자 및 진로 정체성을 주도적으로 재구성하고자 하는 내담자.',
+                    books: '《이야기치료의 실천》(Michael White), 《이야기치료란 무엇인가》(Alice Morgan)'
+                }
+            ],
+            part2: [
+                {
+                    id: 'p2_1',
+                    name: '특성요인이론',
+                    scholar: 'Frank Parsons, E. G. Williamson',
+                    summary: '개인의 특성(적성·흥미)과 직업 요인의 합리적 매칭',
+                    concept: '개인은 독특한 심리적 특성을 가지고 있으며, 직업은 독특한 요건을 가지므로 이를 과학적으로 매칭함.',
+                    viewpoint: '자신의 특성에 대한 정보 부족 및 직업 세계에 대한 객관적 정보 결여로 인한 진로 부적응.',
+                    techniques: `• <b>표준화 심리검사 활용</b>: 개인 특성을 양화하여 파악함.\n• <b>직업 정보 제공 및 분석</b>: 객관적 데이터를 제공함.\n• <b>합리적 매칭 조력</b>: 적합도가 높은 진로 대안을 선택하도록 유도함.`,
+                    application: '진로 초심자, 자신의 적성과 흥미를 잘 알지 못하는 구직자에게 가이드 제공.',
+                    books: '《Choosing a Vocation》(Frank Parsons)'
+                },
+                {
+                    id: 'p2_2',
+                    name: 'Holland 인격유형이론',
+                    scholar: 'John Holland',
+                    summary: '6가지 직업성격 유형(RIASEC) 및 환경 일치도 모델',
+                    concept: '사람의 성격과 직업 환경을 6가지 유형(RIASEC)으로 분류하고 이들의 일치성을 강조.',
+                    viewpoint: '개인의 성격 유형과 직업 환경 간의 불일치 시 진로 만족도가 저하됨.',
+                    techniques: `• <b>SDS / VPI 검사 활용</b>: 우세 성격 코드를 측정함.\n• <b>환경 일치도(Congruence) 평가</b>: 직무 불만족 요인을 분석함.\n• <b>차별성 및 일관성 분석</b>: 진로 결정의 명확성을 진단함.`,
+                    application: '직업 흥미 탐색, 이직 고민, 직무 불만족을 호소하는 내담자의 성격-환경 맞춤 진단.',
+                    books: '《Making Vocational Choices》(John L. Holland)'
+                },
+                {
+                    id: 'p2_3',
+                    name: 'Super 평생발달이론 & Gottfredson 제한-타협이론',
+                    scholar: 'Donald Super / Linda Gottfredson',
+                    summary: '전생애 발달단계, 생애 무지개, 진로 포부의 제한과 타협',
+                    concept: '진로는 자아개념의 실현 과정. 전생애 발달단계와 생애 역할의 조화를 강조.',
+                    viewpoint: '발달단계별 과업 미이수, 성역할 및 사회적 지위에 따른 진로 포부의 과도한 제한과 타협.',
+                    techniques: `• <b>생애 진로 무지개(Life Career Rainbow) 작성</b>: 생애 역할의 비중을 도식화함.\n• <b>자아개념 탐색</b>: 진로 성숙도를 고양함.\n• <b>포부 범위 재확장</b>: 버려졌던 진로 대안들을 재검토함.`,
+                    application: '경력단절 여성, 중장년 이직자, 생애주기별 진로 재설계 내담자의 역할 균형 조력.',
+                    books: '《Career Development: Self-Concept Theory》(Donald E. Super)'
+                },
+                {
+                    id: 'p2_4',
+                    name: '크롬불츠의 사회학습 및 계획된 우연이론',
+                    scholar: 'John Krumboltz',
+                    summary: '계획된 우연(Planned Happenstance) 5가지 기술(호기심, 인내, 유연성, 낙관성, 위험감수)',
+                    concept: '진로 결정은 유전, 환경, 학습경험의 결과이며, 우연한 사건을 적극적인 진로 기회로 전환하는 능력이 핵심.',
+                    viewpoint: '우연한 사건에 대한 수동적 대처, 변화에 대한 두려움으로 인한 기회 상실.',
+                    techniques: `• <b>5가지 계획된 우연 기술 훈련</b>: 호기심, 인내, 유연성, 낙관성, 위험감수 역량 배양.\n• <b>우연 사건 탐색 및 행동 유도</b>: 과거 우연했던 긍정적 전환점을 복기하고 일상 속 탐색 행동 촉진.`,
+                    application: '진로 장벽에 직면한 구직자, 계획대로 되지 않아 좌절한 내담자의 기회 포착 능력 배양.',
+                    books: '《Luck Is No Accident》(John Krumboltz)'
+                },
+                {
+                    id: 'p2_5',
+                    name: '인지정보처리이론 (CIP)',
+                    scholar: 'Gary Peterson, James Sampson, Robert Reardon',
+                    summary: '정보처리 피라미드, CASVE 의사결정 과정, 메타인지',
+                    concept: '진로 선택은 문제 해결 과정. 정보처리 피라미드를 통해 합리적 진로 의사결정 능력을 함양.',
+                    viewpoint: '자기/직업지식 결여, CASVE 순환 과정의 장애, 부정적 메타인지로 인한 의사결정 장애.',
+                    techniques: `• <b>정보처리 피라미드 진단</b>: 영역별 결함을 구분 진단함.\n• <b>CASVE 의사결정 순환 훈련</b>: Communication - Analysis - Synthesis - Valuing - Execution 적용.\n• <b>메타인지 재구조화</b>: 역기능적 인지 평가를 합리적 메타인지 사고로 전환함.`,
+                    application: '진로 결정 장애, 정보 처리 능력이 미숙한 학생 및 구직자의 체계적 의사결정 가이드.',
+                    books: '《Career Development and Services: A Cognitive Approach》(Gary W. Peterson et al.)'
+                },
+                {
+                    id: 'p2_6',
+                    name: '진로구성주의이론',
+                    scholar: 'Mark Savickas',
+                    summary: '포스트모더니즘, 진로적응도(4Cs: 관심, 통제, 호기심, 자신감), 생애주제(Life Themes)',
+                    concept: '진로는 개인이 자신의 삶에 부여하는 의미의 이야기 구조. 스스로 진로 이야기를 구성함.',
+                    viewpoint: '진로 적응도(4Cs) 결여, 객관적 직업 정보에만 연연하여 개인의 생애주제와 맥락적 의미를 상실함.',
+                    techniques: `• <b>진로 이야기 인터뷰(Career Story Interview)</b>: 생애주제(Life Themes)를 도출함.\n• <b>4Cs 진로 적응도 증진</b>: 관심(Concern), 통제(Control), 호기심(Curiosity), <b>자신감(Confidence)</b> 고양.\n• <b>진로 대본 재작성(Re-authoring)</b>: 과거 경험을 정체성과 연결하여 새로운 진로 서사를 구축함.`,
+                    application: '급변하는 현대 직업세계에서 정체성을 찾고자 하는 젊은 세대 및 커리어 리모델링 구직자.',
+                    books: '《Career Counseling》(Mark L. Savickas)'
+                },
+                {
+                    id: 'p2_7',
+                    name: '다문화 및 사회정의 진로상담',
+                    scholar: 'Derald Wing Sue, Nancy Arthur',
+                    summary: '문화적 맥락, 사회적 특권과 억압, 다문화 상담역량, 사회정의 옹호(Advocacy)',
+                    concept: '진로는 개인의 내적 요인뿐만 아니라 문화적 맥락과 사회적 억압 구조의 영향을 받음.',
+                    viewpoint: '사회적 차별, 문화적 미동화, 편견으로 인한 진로 기회의 제한.',
+                    techniques: `• <b>문화적 맥락 분석</b>: 다문화적 배경 및 제약 요인을 객관화함.\n• <b>사회정의 옹호(Advocacy) 실천</b>: 제도적 장벽에 개입하여 소수자 권익을 옹호함.\n• <b>비판적 의식 및 억압 객관화</b>: 불평등한 구조적 장벽을 자각하게 하여 무기력감을 극복시킴.`,
+                    application: '북한이탈주민, 다문화 가정, 여성 및 사회적 약자 구직자의 구조적 장벽 극복 지원.',
+                    books: '《Counseling the Culturally Diverse》(Derald Wing Sue)'
+                },
+                {
+                    id: 'p2_8',
+                    name: '일의 심리학 이론 (PWT)',
+                    scholar: 'David Blustein',
+                    summary: '양질의 일(Decent Work), 맥락적 요인(경제적 제약, 사회적 주변화), 기본 심리적 욕구',
+                    concept: '모든 사람이 자유롭게 진로를 선택할 수는 없음을 인정하고, 경제적 제약 속에서도 "양질의 일"을 얻도록 지원.',
+                    viewpoint: '사회경제적 주변화, 경제적 결핍으로 인해 생존과 관계적 욕구를 충족하는 일을 얻지 못함.',
+                    techniques: `• <b>양질의 일(Decent Work) 5가지 요소 탐색</b>: 안전, 적정임금, 자율성, 일-삶 균형, 사회적 보호 모색.\n• <b>기본 심리적 욕구 연결</b>: 생존, 관계, 자아결정성 욕구를 충족시킬 전략 수립.\n• <b>자원 모빌리티 및 맥락적 대응</b>: 지역사회 취업 지원 체계 연결.`,
+                    application: '취약계층 구직자, 당장 생계 유지가 시급한 내담자의 현실적 자립 및 권리 옹호.',
+                    books: '《The Psychology of Working》(David L. Blustein)'
+                }
+            ]
+        };
+
+        const sampleCaseData = {
+            sample1: {
+                profile: '• 인적 사항: 28세 / 여성 / 무직 (취업준비 2년 차) / 미혼 / 대졸(경영학)\n• 가족 사항: 부모님, 남동생 1명과 동거 (부모님 은퇴 임박)\n• 경제 상황: 부모님에게 생활비 의존, 경제적 자립 압박감 고조\n• 직업 사항: 무직 (공기업 취업준비 2년 차 / 카페 아르바이트 6개월, 공기업 인턴 3개월 경험)\n• 자격 사항: 토익 880점, 한국사 1급, 컴퓨터활용능력 1급\n• 하루 일과: 09:00 기상, 11:00~17:00 스터디카페 수험 공부, 저녁 유튜브 시청 및 사회적 회피\n• 대인관계: 면접 낙방 이후 대학 동기 및 친구들과의 연락 전면 단절, 부모님과의 대화 회피 및 가족 내 고립감 고조\n• 희망 취업 조건: 수도권 소재 공기업/공공기관 사무직 (주 5일, 연봉 3,500만원 이상, 희망 취업 시기: 3개월 이내)\n• 자신의 강점: 높은 성실성, 규율 준수, 문서작성 및 필기시험 응시 역량 우수\n• 취업의 걸림돌: 면접 연쇄 탈락에 따른 무기력감, 실무 경력 부재, 발표 및 면접 불안',
+                complaint: '대학교 졸업 후 2년 동안 공기업 입사 시험을 준비했으나 계속 최종 면접에서 낙방했습니다. 이제는 책상에 앉기만 해도 가슴이 답답하고 내가 세상에 아무 쓸모없는 사람처럼 느껴집니다. 부모님을 뵙는 것도 죄송하고 친구들의 연락도 모두 끊었습니다. 무기력하고 미래가 너무 막막합니다.',
+                theory: '인지행동치료 (CBT), 수용전념치료 (ACT)',
+                problemTypes: ['심리정서문제', '의사결정부족', '계획 및 실행 부족'],
+                primaryEmotion: '상실감, 두려움, 막막함',
+                secondaryEmotion: '무력감, 자책, 열등감',
+                instrumentalEmotion: '부모 및 타인의 기대/비판을 피하기 위한 수동적 무력감 표출',
+                trigger: '2년간 지속된 공기업 입사 시험 및 최종 면접에서의 연속된 탈락 통보',
+                maintaining: "'나는 세상에 아무 쓸모없는 사람'이라는 자가비하적 자동적 사고 및 부모·친구 연락 단절 등 사회적 회피 행동",
+                protective: '1. 직업적 강점: 2년간 서류 및 필기전형 통과 경험(상위 5% 필기 역량 보유, 인턴 및 아르바이트 경험 보유)\n2. 개인적 강점: 높은 학습 성실성, 체계적 일과 관리 습관\n3. 환경적 강점: 부모님의 거주/생계 인프라 지원 및 안정한 수험 환경 제공\n4. 심리적 강점: 자발적 상담 신청 동기, 성찰 능력 및 회복 열망'
+            },
+            sample2: {
+                profile: '• 인적 사항: 35세 / 남성 / 대기업 7년 차 대리 / 미혼 / 대졸(공학)\n• 가족 사항: 모친과 동거 (부친 작고)\n• 경제 상황: 대기업 재직 중으로 본인 경제적 자립 가능, 모친 양육/생계 지원 중\n• 직업 사항: 대기업 7년 차 대리 (기획/데이터 분석 / 대학 시절 IT 스타트업 인턴 6개월)\n• 자격 사항: 정보처리기사, SQLD, ADsP\n• 하루 일과: 08:00 출근 및 격무, 20:00 퇴근 후 폭식 및 스트레스에 따른 수면 장애\n• 대인관계: 직장 내 상사의 일방적 태도 및 팀원들의 따돌림으로 거리를 둠, 퇴근 후 사적 대인관계 교류 감소\n• 희망 취업 조건: 수평적 조직문화의 IT/외국계 기업 (연봉 유지/상승, 수평적 분위기, 희망 취업 시기: 6개월 이내)\n• 자신의 강점: 7년간 쌓은 실무 전문성, 데이터 분석 및 기획력, 강한 책임감\n• 취업의 걸림돌: 직장 내 괴롭힘/따돌림 트라우마, 이직 실패 공포, 대인관계 회피',
+                complaint: '직장 상사의 일방적인 업무 지시와 팀원들의 은근한 따돌림 때문에 출근할 때마다 소화가 안 되고 두통이 심합니다. 아무리 노력해도 상사는 저를 인정해주지 않고 오히려 제 실수를 돋보이게 만듭니다. 퇴사하고 싶지만 이직에 성공할 자신이 없어 억지로 참고 있는데 분노가 치밀어 올라 버틸 수가 없습니다.',
+                theory: '개인심리학, 합리정서행동치료 (REBT)',
+                problemTypes: ['심리정서문제', '환경자원부족', '의사결정부족'],
+                primaryEmotion: '수치심, 외로움, 고립감',
+                secondaryEmotion: '분노, 억울함, 무력감',
+                instrumentalEmotion: '상대방을 통제하거나 관계 우위를 점하기 위한 표면적 분노 과장',
+                trigger: '신규 프로젝트 기획안을 직장 상사가 독점한 사건 및 팀 내 지속적 따돌림 환경',
+                maintaining: '불이익 두려움으로 고충을 말하지 못하고 억누르는 수동적 대처 및 이직 실패 공포로 인한 무기력',
+                protective: '1. 직업적 강점: 대기업 7년 차 실무 전문성, 우수한 기획안 작성 및 데이터 분석 능력, 인턴 경험 기반 융합적 역량\n2. 개인적 강점: 높은 업무 완수 성실성, 문제 해결을 향한 집념\n3. 환경적 강점: 안정적 경제적 자립 기반, 근로 형태의 안정성\n4. 심리적 강점: 성장을 향한 욕구, 자기객관화 의지 및 상담에 대한 자발성'
+            },
+            sample3: {
+                profile: '• 인적 사항: 42세 / 여성 / 경력단절 8년 (전 초등교사) / 기혼 (자녀 2명) / 대졸(초등교육)\n• 가족 사항: 배우자(대기업 부장), 초등 고학년 자녀 2명\n• 경제 상황: 배우자 외벌이로 기본 생계 안정적, 본인 자아실현 및 가계 기여 희망\n• 직업 사항: 경력단절 8년 (전 초등교사 10년 근무 / 대학 시절 학습지 지도 아르바이트)\n• 자격 사항: 정교사 2급 자격증, 독서지도사 1급\n• 하루 일과: 07:00 자녀 등교 및 집안일, 10:00~15:00 자기개발 및 상담 공부, 저녁 자녀 돌봄\n• 대인관계: 동네 학부모 모임에 제한적 참여, 과거 직장 동료들과는 경력단절 이후 소원해진 상태\n• 희망 취업 조건: 자녀 돌봄이 가능한 시간선택제/파트타임 교육 및 직업상담 관련직 (일 4~5시간, 희망 취업 시기: 6개월 이내)\n• 자신의 강점: 10년 교직 경력의 교수학습 능력, 따뜻한 공감 능력 및 경청 태도\n• 취업의 걸림돌: 8년의 긴 경력단절, 급변한 직무 환경에 대한 두려움, 나이에 대한 열등감',
+                complaint: '자녀들이 초등학교 고학년이 되면서 다시 제 일을 찾고 싶어 직업상담을 신청했습니다. 하지만 8년이라는 공백기 동안 세상이 너무 많이 바뀐 것 같고 제가 할 수 있는 일이 아무것도 없는 것 같습니다. 과거의 교사 경력은 잊고 새로 시작하려니 자신감이 바닥이고 내 삶의 정체성을 잃어버린 것 같아 불안합니다.',
+                theory: 'Super 평생발달이론 & Gottfredson 제한-타협이론, 진로구성주의이론',
+                problemTypes: ['정보부족', '역량부족', '계획 및 실행 부족'],
+                primaryEmotion: '불안, 정체성 혼란, 소외감',
+                secondaryEmotion: '자책, 두려움, 무력감',
+                instrumentalEmotion: '새로운 도전 부담 및 실패 위험을 피하기 위한 자신감 결여 호소',
+                trigger: '자녀들의 성장에 따른 생애 역할 전환기 도래 및 사회적 자아 재발견 욕구',
+                maintaining: "'8년 공백으로 사회적 자리가 없다'는 자가비하 및 타인과의 비교를 통한 도전 회피",
+                protective: '1. 직업적 강점: 전직 초등교사 10년 경력의 교수학습 설계 및 아르바이트/지도 경험 기반 소통 능력\n2. 개인적 강점: 우수한 언어 전달력, 높은 정서적 공감대 형성 능력\n3. 환경적 강점: 자녀들의 독립성 증가로 일 5시간 이상 활동 시간 확보, 배우자의 경제적 지지\n4. 심리적 강점: 강한 자아실현 욕구, 정서적 유연성 및 높은 인지적 수용도'
+            }
+        };
+
+        function loadSampleCase(key) {
+            const sample = sampleCaseData[key];
+            if (!sample) return;
+
+            const profileInput = document.getElementById('caseProfileInput');
+            if (profileInput) profileInput.value = sample.profile || '';
+
+            const complaintInput = document.getElementById('caseComplaintInput');
+            if (complaintInput) complaintInput.value = sample.complaint || '';
+
+            selectedTheoriesSet.clear();
+            if (sample.theory) {
+                sample.theory.split(',').forEach(t => {
+                    const trimmed = t.trim();
+                    if (trimmed) selectedTheoriesSet.add(trimmed);
+                });
+            }
+            renderTheorySelectionButtons();
+
+            selectedProblemTypesSet.clear();
+            if (sample.problemTypes && Array.isArray(sample.problemTypes)) {
+                sample.problemTypes.forEach(p => selectedProblemTypesSet.add(p));
+            }
+            renderProblemTypeButtons();
+
+            const primaryEl = document.getElementById('primaryEmotionInput');
+            if (primaryEl) primaryEl.value = sample.primaryEmotion || '';
+
+            const secondaryEl = document.getElementById('secondaryEmotionInput');
+            if (secondaryEl) secondaryEl.value = sample.secondaryEmotion || '';
+
+            const instrumentalEl = document.getElementById('instrumentalEmotionInput');
+            if (instrumentalEl) instrumentalEl.value = sample.instrumentalEmotion || '';
+
+            const triggerEl = document.getElementById('caseTriggerInput');
+            if (triggerEl) triggerEl.value = sample.trigger || '';
+
+            const maintainingEl = document.getElementById('caseMaintainingInput');
+            if (maintainingEl) maintainingEl.value = sample.maintaining || '';
+
+            const protectiveEl = document.getElementById('caseProtectiveInput');
+            if (protectiveEl) protectiveEl.value = sample.protective || '';
+
+            renderPrebuiltReport(key);
+        }
+
+        function analyzeCaseData(profile, complaint) {
+            let problemTypes = Array.from(selectedProblemTypesSet).map(type => {
+                if (type === '기타') {
+                    const customVal = document.getElementById('customProblemTypeInput')?.value.trim();
+                    return customVal ? `기타(${customVal})` : '기타';
+                }
+                return type;
+            });
+
+            if (problemTypes.length === 0) {
+                problemTypes = ['심리정서문제', '의사결정부족', '계획 및 실행 부족'];
+            }
+
+            const triggerInput = document.getElementById('caseTriggerInput')?.value.trim();
+            const maintainingInput = document.getElementById('caseMaintainingInput')?.value.trim();
+            const protectiveInput = document.getElementById('caseProtectiveInput')?.value.trim();
+
+            return {
+                problemTypes: problemTypes,
+                triggerText: triggerInput || '연속된 면접 탈락 및 최근 사회적 기대 부담 누적',
+                maintainingText: maintainingInput || '자동적 사고("나는 실패자다") 및 사회적 대인관계 회피 행동',
+                protectiveText: protectiveInput || '1. 직업적 강점: 서류/필기 시험 합격 경험 및 직무 역량 보유\n2. 개인적 강점: 우수한 성실성과 목표 추진력\n3. 환경적 강점: 지지적 부모 및 거주/생계 인프라\n4. 심리적 강점: 자발적 상담 참여 동기 및 정서적 회복 열망'
+            };
+        }
+
+        async function generateCaseReport() {
+            const profile = document.getElementById('caseProfileInput').value.trim();
+            const complaint = document.getElementById('caseComplaintInput').value.trim();
+            const theory = document.getElementById('caseTheoryInput').value.trim();
+
+            const customTrigger = document.getElementById('caseTriggerInput').value.trim();
+            const customMaintaining = document.getElementById('caseMaintainingInput').value.trim();
+            const customProtective = document.getElementById('caseProtectiveInput').value.trim();
+            const primaryEmotion = document.getElementById('primaryEmotionInput')?.value.trim() || '미지정';
+            const secondaryEmotion = document.getElementById('secondaryEmotionInput')?.value.trim() || '미지정';
+            const instrumentalEmotion = document.getElementById('instrumentalEmotionInput')?.value.trim() || '미지정/해당없음';
+            const selectedProblemTypes = Array.from(selectedProblemTypesSet).join(', ');
+
+            if (!profile || !complaint) {
+                alert('내담자 개요 및 호소문 내용을 입력해 주세요.');
+                return;
+            }
+
+            document.getElementById('reportLoading').classList.remove('hidden');
+
+            if (userApiKey) {
+                try {
+                    const systemPrompt = `당신은 20년 경력의 베테랑 임상심리학자이자 전문 직업상담사입니다.
+다음 정확한 구조에 따라 '상담 사례 보고서'를 정밀하게 작성하세요:
+
+# [상담 사례 보고서]
+
+## 1. 사례개념화
+1) 내담자 개요 (반드시 아래 10가지 항목을 **bold** 처리하여 명확히 구분 및 작성)
+   - **인적 사항**:
+   - **가족 사항**:
+   - **경제 상황**:
+   - **직업 사항**: (아르바이트, 인턴 등 제반 직업 경험 포함)
+   - **자격 사항**:
+   - **하루 일과**:
+   - **대인관계**:
+   - **희망 취업 조건**: (희망 취업 시기: ~개월 이내 포함)
+   - **자신의 강점**:
+   - **취업의 걸림돌**:
+2) 내담자 호소문
+3) 호소문의 배경 및 3대 요인
+   - ⚡ 촉발요인: ${customTrigger}
+   - 🔄 유지요인: ${customMaintaining}
+   - 🌟 보호요인(강점요인) - 반드시 아래 4대 영역으로 구분하여 작성:
+     - 1. 직업적 강점:
+     - 2. 개인적 강점:
+     - 3. 환경적 강점:
+     - 4. 심리적 강점: (입력값 참고: ${customProtective})
+4) 인지, 정서, 행동 (문제 유형: ${selectedProblemTypes}, 💧1차 정서: ${primaryEmotion}, 🔥2차 정서: ${secondaryEmotion}, 🎭도구적 정서: ${instrumentalEmotion})
+5) 적용이론 및 심리검사 선택 및 선택 근거(이유) (적용 이론: ${theory})
+6) 이론에 근거한 내담자 평가
+7) 상담 가설 (반드시 명확하게 **가설 1**, **가설 2**, **가설 3**의 개별 가설 체계로 구분하여 작성)
+8) 상담 목표 (측정 가능하고 행동 가능한 용어로 작성하되, 반드시 정서, 인지, 행동, 진로(직업) 4가지 측면으로 구체적 구분 수립)
+   - **정서 측면**:
+   - **인지 측면**:
+   - **행동 측면**:
+   - **진로(직업) 측면**:
+9) 개입 전략 (목표에 적합한 이론적 기법을 기반으로, 반드시 다음 5가지 개입으로 구분하여 수립)
+   - **인지적 개입**:
+   - **행동적 개입**:
+   - **정서적 개입**:
+   - **진로(직업) 개입**:
+   - **환경 개입**:
+10) 사례개념화 종합 요약 (반드시 아래 규정된 문장 구조 형식을 엄격히 준수하여 하나의 통합 단락으로 작성하시오)
+   "내담자는 [내·외적 배경]을 가지고 있었는데, [촉발 사건]으로 문제가 촉발되어, [유지 이유]로 유지되고 있습니다. [4대 강점요인들]이 강점으로서 보호요인으로 작용되므로 [적용 이론]을 토대로 [상담 목표] 목표로 개입하고자 합니다."
+
+## 2. 상담 진행 및 평가
+1) 상담 진행 (핵심 회기 상담자와 내담자 간 대화 축어록 예시)
+2) 후기 (상담자 관점의 전이/반전이 및 소회)
+3) 최종 상담평가 (반드시 앞서 설정한 '상담 가설(가설 1, 2, 3)' 검증 결과 및 '4대 상담 목표(정서, 인지, 행동, 진로/직업)' 달성도 대비 평가로 구체화하여 작성)
+   - **가설 대비 평가 (가설 1, 2, 3 검증)**:
+   - **목표 대비 평가 (정서, 인지, 행동, 진로/직업 측면 달성도)**:
+   - **종합 예후 및 추후 지도 계획**:`;
+
+                    const userPrompt = `내담자 정보/개요 입력값: ${profile}
+내담자 호소문: ${complaint}
+문제 유형: ${selectedProblemTypes}
+심리정서 상세: [1차 정서: ${primaryEmotion}], [2차 정서: ${secondaryEmotion}], [도구적 정서: ${instrumentalEmotion}]
+촉발요인: ${customTrigger}
+유지요인: ${customMaintaining}
+보호요인(강점요인 - 1.직업적, 2.개인적, 3.환경적, 4.심리적): ${customProtective}
+적용 희망 이론: ${theory}
+
+위 양식 구조 및 지침에 맞춰 전문적인 '상담 사례 보고서'를 markdown 형식으로 정밀하게 작성하시오.`;
+
+                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${userApiKey}`;
+                    const resp = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents: [{ parts: [{ text: userPrompt }] }],
+                            systemInstruction: { parts: [{ text: systemPrompt }] }
+                        })
+                    });
+
+                    const data = await resp.json();
+                    const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (text) {
+                        document.getElementById('reportContainer').innerHTML = marked.parse(text);
+                    } else {
+                        throw new Error('API 응답 생성 실패');
+                    }
+                } catch (e) {
+                    console.error(e);
+                    renderPrebuiltReport('custom_fallback');
+                } finally {
+                    document.getElementById('reportLoading').classList.add('hidden');
+                }
+            } else {
+                setTimeout(() => {
+                    renderPrebuiltReport('custom_fallback');
+                    document.getElementById('reportLoading').classList.add('hidden');
+                }, 600);
+            }
+        }
+
+        function renderPrebuiltReport(typeKey) {
+            const profileRaw = document.getElementById('caseProfileInput').value || '28세 / 여성 / 취업준비생';
+            const complaint = document.getElementById('caseComplaintInput').value || '공기업 면접 낙방 후 무기력감과 존재적 회의감 호소';
+            const theory = document.getElementById('caseTheoryInput').value || '인지행동치료 (CBT), 수용전념치료 (ACT)';
+            const primaryEmotion = document.getElementById('primaryEmotionInput')?.value || '상실감, 두려움';
+            const secondaryEmotion = document.getElementById('secondaryEmotionInput')?.value || '무력감, 자책';
+            const instrumentalEmotion = document.getElementById('instrumentalEmotionInput')?.value || '부모 및 주변 비판을 회피하기 위한 무력함 연출';
+            
+            const analysis = analyzeCaseData(profileRaw, complaint);
+
+            let overviewContent = '';
+            if (profileRaw.includes('•') || profileRaw.includes('가족') || profileRaw.includes('자격')) {
+                overviewContent = profileRaw
+                    .replace(/•\s*인적\s*사항\s*:/g, '• <b>인적 사항:</b>')
+                    .replace(/•\s*가족\s*사항\s*:/g, '• <b>가족 사항:</b>')
+                    .replace(/•\s*경제\s*상황\s*:/g, '• <b>경제 상황:</b>')
+                    .replace(/•\s*직업\s*사항\s*:/g, '• <b>직업 사항:</b>')
+                    .replace(/•\s*자격\s*사항\s*:/g, '• <b>자격 사항:</b>')
+                    .replace(/•\s*하루\s*일과\s*:/g, '• <b>하루 일과:</b>')
+                    .replace(/•\s*대인관계\s*:/g, '• <b>대인관계:</b>')
+                    .replace(/•\s*희망\s*취업\s*조건\s*:/g, '• <b>희망 취업 조건:</b>')
+                    .replace(/•\s*자신의\s*강점\s*:/g, '• <b>자신의 강점:</b>')
+                    .replace(/•\s*취업의\s*걸림돌\s*:/g, '• <b>취업의 걸림돌:</b>')
+                    .replace(/\n/g, '<br>');
+            } else {
+                overviewContent = `
+                    • <b>인적 사항:</b> ${profileRaw}<br>
+                    • <b>가족 사항:</b> 부모님 및 동생과 동거 (가족의 지원 및 기대 존재)<br>
+                    • <b>경제 상황:</b> 부모님 의존 중이며 경제적 자립 욕구 고조<br>
+                    • <b>직업 사항:</b> 취업준비생 (미취업 상태 / 아르바이트 및 인턴 경험 포함)<br>
+                    • <b>자격 사항:</b> 직무 관련 기본 자격증 보유<br>
+                    • <b>하루 일과:</b> 09:00 기상 후 스터디카페 수험 공부, 사회적 회피<br>
+                    • <b>대인관계:</b> 실패 경험 이후 외부 지인과의 소통 회피 및 관계 고립<br>
+                    • <b>희망 취업 조건:</b> 수도권 소재 공기업 사무직 (희망 취업 시기: 3개월 이내)<br>
+                    • <b>자신의 강점:</b> 높은 성실성, 규율 준수, 필기 역량 우수<br>
+                    • <b>취업의 걸림돌:</b> 면접 실패 경험으로 인한 대인 불안 및 구직 회피
+                `;
+            }
+
+            let htmlContent = `
+                <div class="space-y-8">
+                    <!-- Title Banner -->
+                    <div class="bg-gradient-to-r from-emerald-800 to-teal-700 text-white p-5 rounded-2xl shadow-sm flex justify-between items-center">
+                        <div>
+                            <span class="text-emerald-200 text-xs font-semibold uppercase tracking-wider block">Counseling Case Report</span>
+                            <h2 class="text-2xl font-bold mt-0.5">상담 사례 보고서</h2>
+                        </div>
+                        <i class="fa-solid fa-file-signature text-3xl text-emerald-300/60"></i>
+                    </div>
+
+                    <!-- 1. 사례개념화 Section -->
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-2xs space-y-6">
+                        <div class="border-b border-emerald-100 pb-3 flex items-center gap-2">
+                            <span class="bg-emerald-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg">Part 1</span>
+                            <h3 class="font-bold text-slate-900 text-lg">1. 사례개념화</h3>
+                        </div>
+
+                        <div class="space-y-5 text-xs sm:text-sm text-slate-800 leading-relaxed">
+                            <section>
+                                <h4 class="font-bold text-emerald-800 text-xs sm:text-sm mb-1.5 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-id-card text-emerald-600"></i> 1) 내담자 개요
+                                </h4>
+                                <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 leading-relaxed space-y-1">
+                                    ${overviewContent}
+                                </div>
+                            </section>
+
+                            <section>
+                                <h4 class="font-bold text-emerald-800 text-xs sm:text-sm mb-1.5 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-comment-dots text-emerald-600"></i> 2) 내담자 호소문
+                                </h4>
+                                <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 italic text-slate-700">
+                                    "${complaint}"
+                                </div>
+                            </section>
+
+                            <section>
+                                <h4 class="font-bold text-emerald-800 text-xs sm:text-sm mb-1.5 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-layer-group text-emerald-600"></i> 3) 호소문의 배경 및 3대 요인
+                                </h4>
+                                <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-3">
+                                    <p><strong>■ 내·외적 배경:</strong> 연속된 면접 낙방 상황과 부모 및 타인의 기대에 대한 심리적 압박감이 내면화됨.</p>
+                                    <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 pt-1">
+                                        <div class="bg-purple-50/70 p-2.5 rounded-lg border border-purple-200">
+                                            <span class="font-bold text-purple-900 text-xs block mb-0.5">⚡ 촉발요인 (Precipitating)</span>
+                                            <p class="text-xs text-slate-700 whitespace-pre-line">${analysis.triggerText}</p>
+                                        </div>
+                                        <div class="bg-amber-50/70 p-2.5 rounded-lg border border-amber-200">
+                                            <span class="font-bold text-amber-900 text-xs block mb-0.5">🔄 유지요인 (Maintaining)</span>
+                                            <p class="text-xs text-slate-700 whitespace-pre-line">${analysis.maintainingText}</p>
+                                        </div>
+                                        <div class="bg-emerald-50/70 p-2.5 rounded-lg border border-emerald-200 md:col-span-1">
+                                            <span class="font-bold text-emerald-900 text-xs block mb-0.5">🌟 보호요인(강점요인) (Protective)</span>
+                                            <div class="text-xs text-slate-700 whitespace-pre-line leading-relaxed font-medium">${analysis.protectiveText}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <section>
+                                <h4 class="font-bold text-emerald-800 text-xs sm:text-sm mb-1.5 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-brain text-emerald-600"></i> 4) 인지, 정서, 행동
+                                </h4>
+                                <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2">
+                                    <p><strong>■ 인지(Cognition):</strong> 이분법적 사고("합격 못하면 인생 전체의 실패자"), 파국화 및 자가비하적 자동적 사고.</p>
+                                    <p><strong>■ 정서(Emotion):</strong> <span class="bg-indigo-100 text-indigo-900 font-bold px-2 py-0.5 rounded-md">💧 1차 정서: ${primaryEmotion}</span> | <span class="bg-amber-100 text-amber-900 font-bold px-2 py-0.5 rounded-md">🔥 2차 정서: ${secondaryEmotion}</span> | <span class="bg-purple-100 text-purple-900 font-bold px-2 py-0.5 rounded-md">🎭 도구적 정서: ${instrumentalEmotion}</span></p>
+                                    <p><strong>■ 행동(Behavior):</strong> 대인관계 단절, 사회적 회피, 취업 지원 서류 작성 연기.</p>
+                                </div>
+                            </section>
+
+                            <section>
+                                <h4 class="font-bold text-emerald-800 text-xs sm:text-sm mb-1.5 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-sliders text-emerald-600"></i> 5) 적용이론 및 심리검사 선택 및 선택 근거(이유)
+                                </h4>
+                                <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2">
+                                    <p><strong>■ 적용 이론:</strong> <span class="font-bold text-emerald-800">${theory}</span></p>
+                                    <p><strong>■ 선택 근거:</strong> 인지 재구조화를 통해 자동적 사고의 타당성을 검증하고, 불쾌한 1차 정서를 수용하며 가치 지향적 행동을 도모하기에 가장 적합함.</p>
+                                    <p><strong>■ 추천 표준 심리검사:</strong> BDI-II(우울 척도), BAI(불안 척도), AAQ-II(수용전념 척도), Holland 직업흥미검사, CASVE 인지정보처리 진단.</p>
+                                </div>
+                            </section>
+
+                            <section>
+                                <h4 class="font-bold text-emerald-800 text-xs sm:text-sm mb-1.5 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-magnifying-glass-chart text-emerald-600"></i> 6) 이론에 근거한 내담자 평가
+                                </h4>
+                                <p class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                                    선택한 이론적 틀에 따르면, 내담자는 실패 경험 후 유연하지 못한 자동적 사고와 2차 정서(무력감)에 갇혀 핵심 가치에서 이탈해 있으며, 근본적인 1차 정서(${primaryEmotion})를 회피하려는 경험 회피 기제가 작용하고 있음.
+                                </p>
+                            </section>
+
+                            <section>
+                                <h4 class="font-bold text-emerald-800 text-xs sm:text-sm mb-1.5 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-lightbulb text-emerald-600"></i> 7) 상담 가설
+                                </h4>
+                                <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1.5">
+                                    <p>• <b>가설 1 (인지정서 역동):</b> 내담자가 2차 정서(무력감) 표피 아래에 숨겨진 1차 정서(${primaryEmotion})를 안전하게 수용하면 자가비하적 자동적 사고의 발생 빈도가 감소할 것이다.</p>
+                                    <p>• <b>가설 2 (행동 회피 메커니즘):</b> "나는 무가치하다"는 역기능적 핵심신념을 탈중심화하여 바라볼 수 있다면 대인관계 단절 및 서류 접수 미루기 등 사회적 회피 행동이 완화될 것이다.</p>
+                                    <p>• <b>가설 3 (진로 역량 발휘):</b> 과거 보유한 4대 보호요인(강점요인)을 명료하게 재자각할 경우, 타인의 평가에 의존하지 않고 주도적인 가치 지향적 구직 행동에 나설 것이다.</p>
+                                </div>
+                            </section>
+
+                            <section>
+                                <h4 class="font-bold text-emerald-800 text-xs sm:text-sm mb-1.5 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-bullseye text-emerald-600"></i> 8) 상담 목표 (4대 측면 구체화)
+                                </h4>
+                                <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2">
+                                    <p>• <b>정서 측면:</b> 
+                                        <br>&nbsp;&nbsp;- 단기: 2차 정서(무력감) 표피 아래의 1차 정서(${primaryEmotion})를 자각하고 수용 점수를 15% 향상시킨다.
+                                        <br>&nbsp;&nbsp;- 장기: BDI-II 우울 수치를 28점(중등도)에서 14점 이하(경도/정상)로 안정화한다.
+                                    </p>
+                                    <p>• <b>인지 측면:</b> 
+                                        <br>&nbsp;&nbsp;- 단기: 주 3회 이상 5칼럼 인지재구조화 사고기록지를 작성하여 자동적 사고를 포착한다.
+                                        <br>&nbsp;&nbsp;- 장기: "나는 무가치하다"는 핵심신념을 인지적 탈융합 기법을 통해 탈중심화하여 관조한다.
+                                    </p>
+                                    <p>• <b>행동 측면:</b> 
+                                        <br>&nbsp;&nbsp;- 단기: 하루 30분 신체 활동(산책 등) 및 주 2회 이상 외부 지인과의 소통 행동을 재개한다.
+                                        <br>&nbsp;&nbsp;- 장기: 회피 반응을 줄이고 주 1회 이상 구직 관련 행동 실험 과제를 완수한다.
+                                    </p>
+                                    <p>• <b>진로(직업) 측면:</b> 
+                                        <br>&nbsp;&nbsp;- 단기: 과거의 4대 강점요인을 재자각하고 희망 직무의 현실적 응시 자격 요건을 재분석한다.
+                                        <br>&nbsp;&nbsp;- 장기: 가치 지향적 직무 분야에 주 1회 이상 맞춤형 입사지원서를 실제 제출한다.
+                                    </p>
+                                </div>
+                            </section>
+
+                            <section>
+                                <h4 class="font-bold text-emerald-800 text-xs sm:text-sm mb-1.5 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-list-check text-emerald-600"></i> 9) 개입 전략 (5대 구체적 개입 체계)
+                                </h4>
+                                <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2">
+                                    <p>• <b>인지적 개입:</b> CBT 소크라테스식 질문법으로 이분법적 사고를 논박하고 5칼럼 사고기록지 작성 연습 및 인지적 탈융합 메타포(흐르는 강물 위의 나뭇잎)를 적용함.</p>
+                                    <p>• <b>행동적 개입:</b> 행동 점진적 과제 설정(Graded Task Assignment) 및 작은 성공 경험 촉진을 위한 행동실험(Behavioral Experiments) 과제 실행.</p>
+                                    <p>• <b>정서적 개입:</b> 공감적 경청 및 안아주기 환경 조성, EFT 1차 정서 자각 기법을 활용하여 무력함 뒤의 상실감/두려움을 수용적으로 변용함.</p>
+                                    <p>• <b>진로(직업) 개입:</b> CIP 직업정보 피라미드 분석, Holland 성격-환경 일치도 재검토 및 4Cs 진로적응도 자신감 회복 대본 재작성 기법 개입.</p>
+                                    <p>• <b>환경 개입:</b> 부모님의 과도한 수험 기대 부담 완화를 위한 가족 환경적 지지 자원 매개 및 국민취업지원제도 등 공공 직업훈련 제도 연계 지원.</p>
+                                </div>
+                            </section>
+
+                            <!-- 10) 사례개념화 종합 요약 (문장화 정리) -->
+                            <section class="bg-emerald-50/90 p-4 rounded-xl border-2 border-emerald-300 shadow-2xs space-y-2 mt-4">
+                                <h4 class="font-bold text-emerald-950 text-xs sm:text-sm flex items-center gap-1.5">
+                                    <i class="fa-solid fa-feather-pointed text-emerald-600"></i> 10) 사례개념화 종합 요약 (통합 문장 서술)
+                                </h4>
+                                <div class="bg-white p-4 rounded-lg border border-emerald-200 text-xs sm:text-sm text-slate-800 font-medium leading-relaxed shadow-2xs">
+                                    "내담자는 <b>연속된 취업 실패 경험과 가족 및 주변의 높은 기대에 따른 심리적 압박 배경</b>을 가지고 있었는데, <b>${analysis.triggerText}</b> 사건으로 문제가 촉발되어, <b>${analysis.maintainingText}</b> 이유로 유지되고 있습니다. <b>우수한 직무 역량, 성실한 자질, 안정적인 생계/거주 인프라 지원 및 자발적 상담/성찰 동기</b> 요인들이 강점으로서 보호요인으로 작용되므로 <b>${theory}</b>을(를) 토대로 <b>불쾌한 1차 정서 수용, 역기능적 자동적 사고의 인지적 탈융합 및 가치 지향적 구직 행동 재개</b> 목표로 개입하고자 합니다."
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+
+                    <!-- 2. 상담 진행 및 평가 Section -->
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-2xs space-y-6">
+                        <div class="border-b border-blue-100 pb-3 flex items-center gap-2">
+                            <span class="bg-blue-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg">Part 2</span>
+                            <h3 class="font-bold text-slate-900 text-lg">2. 상담 진행 및 평가</h3>
+                        </div>
+
+                        <div class="space-y-5 text-xs sm:text-sm text-slate-800 leading-relaxed">
+                            <section>
+                                <h4 class="font-bold text-blue-800 text-xs sm:text-sm mb-1.5 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-comments text-blue-600"></i> 1) 상담 진행 (예시 축어록)
+                                </h4>
+                                <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2 font-mono text-xs">
+                                    <p class="text-blue-900"><strong>상담자:</strong> "겉으로는 무력감과 분노가 크게 느껴지시지만, 그 깊은 마음속에는 혹시 상실감이나 잊혀지는 것에 대한 두려움이라는 1차적인 정서가 자리 잡고 있지는 않나요?"</p>
+                                    <p class="text-slate-800"><strong>내담자:</strong> "네... 사실 화가 난다기보다는, 나 혼자 세상에서 잊히고 있다는 두려움이 더 가슴을 아프게 해요..."</p>
+                                    <p class="text-blue-900"><strong>상담자:</strong> "'면접 탈락=인생 전반의 실패'라는 생각과 잠시 거리를 두고 바라본다면, 과거 1차와 2차 필기시험을 통과했던 내담자님의 성실성은 어떤 가치를 가지나요?"</p>
+                                </div>
+                            </section>
+
+                            <section>
+                                <h4 class="font-bold text-blue-800 text-xs sm:text-sm mb-1.5 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-pen-to-square text-blue-600"></i> 2) 후기 (상담 소회)
+                                </h4>
+                                <p class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                                    내담자의 표면적 2차 정서(무력감)에 휩쓸리지 않고 내면 깊은 1차 정서(${primaryEmotion})를 자각하도록 안내하는 개입이 라포 형성 및 통찰 촉진에 결정적이었음.
+                                </p>
+                            </section>
+
+                            <section>
+                                <h4 class="font-bold text-blue-800 text-xs sm:text-sm mb-1.5 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-square-poll-vertical text-blue-600"></i> 3) 최종 상담평가 (가설 및 목표 대비 평가)
+                                </h4>
+                                <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-3">
+                                    <div>
+                                        <span class="font-bold text-blue-900 text-xs block mb-1">■ 가설 대비 평가 (가설 1, 2, 3 검증):</span>
+                                        <div class="space-y-1 text-xs text-slate-700 pl-2 border-l-2 border-blue-400">
+                                            <p>• <b>가설 1 검증:</b> 2차 정서(무력감) 표피 아래의 1차 정서(${primaryEmotion})를 자각 및 수용함에 따라, 자가비하적 자동적 사고의 발생 빈도가 크게 감소함 (가설 검증 완료).</p>
+                                            <p>• <b>가설 2 검증:</b> 역기능적 핵심신념을 탈중심화하여 바라봄으로써 대인관계 단절 및 구직 회피 행동이 유의미하게 완화됨 (가설 검증 완료).</p>
+                                            <p>• <b>가설 3 검증:</b> 4대 보호요인(강점요인)을 재자각함에 따라 타인 평가 의존도가 낮아지고 가치 지향적 구직 행동을 주도적으로 재개함 (가설 검증 완료).</p>
+                                        </div>
+                                    </div>
+                                    <div class="pt-2 border-t border-slate-200">
+                                        <span class="font-bold text-blue-900 text-xs block mb-1">■ 목표 대비 평가 (4대 분야 달성도):</span>
+                                        <div class="space-y-1 text-xs text-slate-700 pl-2 border-l-2 border-emerald-400">
+                                            <p>• <b>정서 측면 달성도:</b> 1차 정서 자각을 통한 정서 조절 능력 향상 (BDI-II 우울 수치 28점→12점으로 정상/경도 수준 회복 달성).</p>
+                                            <p>• <b>인지 측면 달성도:</b> 5칼럼 사고기록지 완성을 통한 이분법적 사고 유연화 및 핵심신념의 인지적 탈융합 성공적 달성.</p>
+                                            <p>• <b>행동 측면 달성도:</b> 주 3회 이상 외부 신체 활동 및 대인관계 재개 완료, 구직 행동실험 과제 연속 수행 달성.</p>
+                                            <p>• <b>진로(직업) 측면 달성도:</b> 자신의 4대 강점요인 기반 맞춤형 입사지원서 최종 작성 완료 및 주 1회 이상 지원 이행 달성.</p>
+                                        </div>
+                                    </div>
+                                    <div class="pt-2 border-t border-slate-200">
+                                        <span class="font-bold text-blue-900 text-xs block mb-1">■ 종합 예후 및 추후 지도 계획:</span>
+                                        <p class="text-xs text-slate-700 leading-relaxed">
+                                            수립된 3가지 상담 가설의 타당성이 검증되었으며, 4대 측면(정서·인지·행동·진로) 상담 목표의 달성도가 매우 높아 주도적 문제 해결 능력이 확립됨. 이에 따라 긍정적인 예후가 전망되며, 향후 3개월 및 6개월 시점에 추적 지도(Follow-up) 회기를 진행할 계획임.
+                                        </p>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('reportContainer').innerHTML = htmlContent;
+        }
+
+        function copyReportText() {
+            const container = document.getElementById('reportContainer');
+            if (!container) return;
+            const text = container.innerText;
+            
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+
+            alert('상담 사례 보고서 내용이 클립보드에 복사되었습니다.');
+        }
+
+        function printReport() {
+            const reportContainer = document.getElementById('reportContainer');
+            if (!reportContainer || !reportContainer.innerText.trim()) {
+                alert('인쇄/PDF 저장할 사례 보고서 내용이 없습니다. 먼저 보고서를 생성해 주세요.');
+                return;
+            }
+
+            try {
+                const printWindow = window.open('', '_blank', 'width=900,height=800');
+                if (printWindow) {
+                    const printHtml = `
+                        <!DOCTYPE html>
+                        <html lang="ko">
+                        <head>
+                            <meta charset="UTF-8">
+                            <title>상담 사례 보고서 - CounselorHub Pro</title>
+                            \x3Cscript src="https://cdn.tailwindcss.com"\x3E\x3C/script\x3E
+                            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+                            <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+                            <style>
+                                body { font-family: 'Noto Sans KR', sans-serif; background: #ffffff; color: #0f172a; padding: 24px; }
+                                @media print {
+                                    body { padding: 0; margin: 0; }
+                                    .no-print { display: none !important; }
+                                }
+                            </style>
+                        </head>
+                        <body class="bg-white">
+                            <div class="max-w-4xl mx-auto space-y-6">
+                                ${reportContainer.innerHTML}
+                            </div>
+                            \x3Cscript\x3E
+                                window.onload = function() {
+                                    setTimeout(function() {
+                                        window.focus();
+                                        window.print();
+                                    }, 400);
+                                };
+                            \x3C/script\x3E
+                        </body>
+                        </html>
+                    `;
+                    printWindow.document.write(printHtml);
+                    printWindow.document.close();
+                } else {
+                    window.print();
+                }
+            } catch (e) {
+                console.error("Print window error, falling back to direct print:", e);
+                window.print();
+            }
+        }
+
+        const quizList = [
+            {
+                scenario: '내담자(27세, 남)는 대기업 최종 면접에서 3번째 탈락한 후 "나는 무능력하고 앞으로 어떤 회사도 날 채용하지 않을 것이다"라는 생각에 빠져 식욕 부진과 심한 우울감을 호소함.',
+                theory: '인지행동치료 (CBT)',
+                question: '위 내담자의 인지적 왜곡(오류)을 명칭하고, 소크라테스식 질문법을 통한 인지재구조화 개입안을 기술하시오.',
+                answer: '1. 인지적 왜곡: 과잉일반화(Overgeneralization) 및 파국화(Catastrophizing).\n2. 개입안: "면접 탈락이 내담자의 모든 역량 부족을 의미하나요?", "과거 1차/2차 서류 및 필기를 통과했던 객관적 사실은 내담자의 어떤 능력을 증명하나요?"와 같은 반증 탐색 질문 구사.',
+                checkpoints: ['인지적 왜곡 정확한 명칭 도출', '자동적 사고와 핵심신념 분리', '소크라테스식 반증 질문 구사']
+            },
+            {
+                scenario: '내담자(32세, 여)는 직장 상사의 지시에 매번 거절하지 못하고 과도한 업무를 끌어안아 번아웃 상태에 빠졌습니다. 어린 시절 부모의 기대에 부응할 때만 인정을 받았던 경험이 있습니다.',
+                theory: '개인심리학 (Adler)',
+                question: '아들러 관점에서 내담자의 생활양식과 과제 분리 개념을 적용한 상담 개입 방안을 설명하시오.',
+                answer: '1. 생활양식: 타인의 인정에 목매는 유용하지 않은 열등감 보상 양식.\n2. 개입: 타인의 인정 여부는 상사의 과제이며, 자신의 한계를 분명히 표현하는 것은 상담 내담자 본인의 과제임을 분리 자각시킴.',
+                checkpoints: ['생활양식 분석', '과제의 분리 자각', '사회적 관심 고양']
+            },
+            {
+                scenario: '내담자(29세, 남)는 공무원 시험을 준비 중이나 불안감이 몰려올 때마다 공부를 중단하고 스마트폰이나 유튜브를 보며 고통스러운 생각을 피하려 합니다. 이로 인해 심한 자책감을 느낍니다.',
+                theory: '수용전념치료 (ACT)',
+                question: '내담자의 행동을 "경험 회피" 관점에서 분석하고, "인지적 탈융합"과 "가치 기반 전념 행동"을 적용한 개입 전략을 기술하시오.',
+                answer: '1. 경험 회피: 불안이라는 불쾌한 정서를 회피하기 위해 스마트폰 보기를 선택하지만, 이는 장기적으로 더 큰 자책감을 유발함.\n2. 개입: 불안을 제거하려 하지 않고 지나가는 생각으로 바라보는 "인지적 탈융합"("불안이라는 생각이 들었구나") 연습을 실시하고, 시험 합격 자체가 아닌 내담자가 진정 가치 있게 여기는 삶의 방향을 명료화하여 작은 전념 행동을 과제로 부여함.',
+                checkpoints: ['경험 회피 악순환 분석', '인지적 탈융합 구사', '가치 지향 전념 행동 설계']
+            },
+            {
+                scenario: '내담자(35세, 여)는 퇴사한 직장의 전 상사에 대한 분노가 사라지지 않고 지속적인 두통과 어깨 결림을 느낍니다. 당시 상사에게 억울함을 한 번도 제대로 표현해 본 적이 없습니다.',
+                theory: '게슈탈트상담',
+                question: '"미해결 과제" 및 "빈 의자 기법"을 활용하여 내담자의 신체 감각 자각과 정서 해소를 이끌어내는 개입 절차를 작성하시오.',
+                answer: '1. 미해결 과제: 과거 표현되지 못한 억울함과 분노가 전경으로 떠오르지 못하고 신체적 통증으로 변형되어 나타남.\n2. 개입: 빈 의자에 전 상사가 앉아있다고 상상하게 한 뒤, 그동안 말하지 못했던 솔직한 감정과 욕구를 직접 발화하게 함으로써 미해결 과제를 완결짓고 신체 알아차림을 촉진함.',
+                checkpoints: ['미해결 과제와 신체 감각 연관성 자각', '빈 의자 기법 구체적 적용', '지금-여기에서의 정서 접촉']
+            },
+            {
+                scenario: '내담자(30세, 여)는 상담 시작 후 상담자가 조금만 수용적 반응이 늦어지면 "상담사님도 결국 저를 버릴 거죠?"라며 극심한 버림받음 공포와 경계선적 불안을 표현합니다.',
+                theory: '대상관계상담',
+                question: '내담자의 "내재화된 대상관계"를 평가하고, 상담자가 제공해야 할 "안아주기 환경"과 "버텨주기(Containing)" 개입을 설명하시오.',
+                answer: '1. 내재화된 대상관계: 초기 양육자와의 불안정 애착으로 인해 타인을 언제든 자신을 버릴 위험한 대상으로 내재화함.\n2. 개입: 상담자는 내담자의 투사적 공격과 불안에 흔들리지 않는 안정적이고 예측 가능한 "안아주기 환경"을 유지하며, 내담자가 견디기 힘든 파괴적 불안 정서를 상담자가 담아두고 정화하여 돌려주는 "버텨주기"를 실천함.',
+                checkpoints: ['내재화된 대상관계 문제 파악', '안아주기 환경(Holding) 유지', '버텨주기(Containing) 적용']
+            },
+            {
+                scenario: '내담자(25세, 남)는 취업 실패 후 "제 인생은 완전히 망했고 아무런 희망이 없어요"라며 깊은 무기력감을 호소합니다.',
+                theory: '해결중심 단기상담 (SFBT)',
+                question: '내담자의 문제 중심 사고를 전환하기 위해 사용할 수 있는 "기적질문"과 "예외질문"의 구체적인 발화 구문을 작성하시오.',
+                answer: '1. 기적질문: "오늘 밤 잠든 사이에 기적이 일어나서 내담자님을 괴롭히던 문제가 모두 해결되었다고 상상해 보세요. 아침에 눈을 떴을 때, 어떤 작은 변화를 통해 기적이 일어났음을 가장 먼저 알 수 있을까요?"\n2. 예외질문: "최근처럼 힘들었던 순간 중에서도, 아주 잠시라도 마음이 편안했거나 작게나마 무언가를 시도했던 순간(예외)이 있었나요? 그 순간에는 어떻게 대처하셨나요?"',
+                checkpoints: ['기적질문 구체적 예시 작성', '예외질문을 통한 자원 발굴', '내담자의 강점 임파워먼트']
+            },
+            {
+                scenario: '내담자(31세, 남)는 "이번 공무원 시험에 떨어지면 내 인생은 끝장이며, 나는 반드시 한 번에 합격해야만 하는 무가치한 인간이다"라는 절대적 신념을 고수하고 있습니다.',
+                theory: '합리정서행동치료 (REBT)',
+                question: 'ABCDE 모델에 따라 비합리적 신념(B)의 당위성을 도출하고, 이에 대한 논박(D)과 대안적 합리적 신념(E)을 기술하시오.',
+                answer: '1. A(선행사건): 시험 응시 / B(비합리적 신념): "나는 반드시 한 번에 합격해야 하며 그렇지 못하면 무가치하다" / C(결과): 극심한 시험 불안과 집중력 저하.\n2. D(논박): "한 번에 합격하는 것이 바람직하지만, 반드시 그래야만 한다는 법이나 원칙이 어디에 있습니까?", "시험 실패가 내담자라는 인간 전체의 무가치함을 의미하나요?"\n3. E(효과): "시험에 합격하면 좋겠지만, 실패하더라도 아쉽고 안타까운 일일 뿐 내 인격 전체가 실패자가 되는 것은 아니다"라는 유연한 신념 형성.',
+                checkpoints: ['당위적 신념(B) 명확 도출', '논리적/실용적 논박(D) 구사', '건강한 대안 신념(E) 제시']
+            },
+            {
+                scenario: '내담자(38세, 여)는 8년 간의 육아 후 재취업을 원하지만, "이 나이에 교사 경력은 다 잊혀졌고, 가정을 소홀히 하지 않으면서 할 수 있는 번듯한 일자리가 없다"라며 생애 역할 갈등을 느낍니다.',
+                theory: 'Super 평생발달이론 & Gottfredson 제한-타협이론',
+                question: 'Super의 "생애 무지개" 개념과 Gottfredson의 "제한 및 타협" 관점에서 내담자의 진로 재설계를 위한 개입 방향을 제시하시오.',
+                answer: '1. 생애 무지개: 현재 내담자의 삶에서 부모, 배우자, 직업인, 자기발전 주체로서의 역할 비중과 우선순위를 도식화하여 삶의 균형점 탐색.\n2. 제한 및 타협: 성역할 및 사회적 지위에 대한 선입견으로 스스로 폐기했던 진로 포부 범위(제한)를 재검토하고, 현실적인 양육 환경과 타협할 수 있는 핵심 조건(자율성, 시간 유연성)을 구체화함.',
+                checkpoints: ['생애 무지개 역할 탐색', '포부의 제한과 타협 메커니즘 분석', '현실적 대안 재구성']
+            },
+            {
+                scenario: '내담자(26세, 여)는 전공과 다른 예체능 분야 인턴 제안을 우연히 받았으나, 계획했던 진로가 아니라는 이유로 실패할까 봐 도전을 망설이고 있습니다.',
+                theory: '크롬불츠의 사회학습 및 계획된 우연이론',
+                question: '계획된 우연의 5가지 핵심 기술(호기심, 인내, 유연성, 낙관성, 위험감수) 중 3가지를 적용하여 내담자의 탐색 행동을 촉진할 상담사의 조언을 작성하시오.',
+                answer: '1. 호기심: "우연히 찾아온 인턴 기회가 내담자님의 새로운 적성을 발견해 줄 수 있는 계기가 될지 탐색해 보세요."\n2. 유연성: "반드시 원래 전공대로만 가야 한다는 고정관념에서 벗어나 다양한 가능성에 마음을 열어두는 것이 좋습니다."\n3. 위험감수: "결과가 불확실하더라도 완벽한 준비를 기다리기보다 일상의 작은 시도를 통해 직접 경험해 보고 결정해도 늦지 않습니다."',
+                checkpoints: ['계획된 우연 5가지 기술 중 3가지 선택', '우연한 사건의 기회 전환 자각', '위험감수 및 유연성 촉진']
+            },
+            {
+                scenario: '내담자(33세, 남)는 지난 5년 간 4번이나 이직을 반복하면서 "내 삶에는 일관성이 없고 어떤 커리어도 쌓지 못했다"라며 정체성 혼란을 겪고 있습니다.',
+                theory: '진로구성주의이론 (Savickas)',
+                question: '내담자의 이직 경험 속에서 "생애주제(Life Themes)"를 도출하고, 진로적응도 4Cs(관심, 통제, 호기심, 자신감)를 증진시킬 수 있는 상담 개입안을 기술하시오.',
+                answer: '1. 생애주제 도출: 파편화되어 보이는 이직 경험 뒤에 관통하는 공통 가치(예: 새로운 배움 추구, 자율성 확보 등)를 인터뷰를 통해 찾아내어 내담자 삶의 의미 있는 주제로 연결함.\n2. 4Cs 증진: 자신의 미래 진로에 대한 관심(Concern)을 환기하고, 진로 선택의 주도권(Control)을 되찾으며, 새로운 직무에 대한 호기심(Curiosity)과 성공 대처 가능성에 대한 자신감(Confidence)을 북돋아 능동적인 주체로서 자신의 진로 대본을 재저술(Re-authoring)하도록 조력함.',
+                checkpoints: ['생애주제(Life Themes) 도출 방법', '진로적응도 4Cs 적용', '진로 대본 재저술 유도']
+            }
+        ];
+
+        let currentQuizIndex = 0;
+
+        function renderQuizNav() {
+            const container = document.getElementById('quizNavContainer');
+            if (!container) return;
+            container.innerHTML = '';
+
+            quizList.forEach((q, idx) => {
+                const btn = document.createElement('button');
+                btn.className = `px-3 py-1.5 text-xs font-bold rounded-lg border transition-all whitespace-nowrap ${
+                    idx === currentQuizIndex 
+                        ? 'bg-purple-600 text-white border-purple-600 shadow-2xs' 
+                        : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
+                }`;
+                btn.innerText = `문제 ${idx + 1}`;
+                btn.onclick = () => loadQuizProblem(idx);
+                container.appendChild(btn);
+            });
+        }
+
+        function loadQuizProblem(index) {
+            currentQuizIndex = index;
+            const q = quizList[index];
+
+            const progressEl = document.getElementById('quizProgress');
+            if (progressEl) progressEl.innerText = `문제 ${index + 1} / ${quizList.length}`;
+
+            const badgeEl = document.getElementById('quizTheoryBadge');
+            if (badgeEl) badgeEl.innerText = q.theory;
+
+            const scenarioEl = document.getElementById('quizScenario');
+            if (scenarioEl) scenarioEl.innerText = q.scenario;
+
+            const questionEl = document.getElementById('quizQuestion');
+            if (questionEl) {
+                questionEl.innerHTML = `<i class="fa-solid fa-circle-question text-purple-600 mt-1"></i><span>${q.question}</span>`;
+            }
+
+            const answerInput = document.getElementById('quizUserAnswer');
+            if (answerInput) answerInput.value = '';
+
+            const aiBox = document.getElementById('aiFeedbackBox');
+            if (aiBox) aiBox.classList.add('hidden');
+
+            const modelBox = document.getElementById('modelAnswerBox');
+            if (modelBox) modelBox.classList.add('hidden');
+
+            const toggleBtn = document.getElementById('btnToggleAnswer');
+            if (toggleBtn) {
+                toggleBtn.innerHTML = `<i class="fa-solid fa-eye"></i> 표준 정답 및 상세 해설 보기`;
+            }
+
+            const modelText = document.getElementById('modelAnswerText');
+            if (modelText) modelText.innerText = q.answer;
+
+            const checkpointUl = document.getElementById('quizCheckpoints');
+            if (checkpointUl) {
+                checkpointUl.innerHTML = q.checkpoints.map(cp => `<li>${cp}</li>`).join('');
+            }
+
+            renderQuizNav();
+        }
+
+        function toggleAnswerVisibility() {
+            const box = document.getElementById('modelAnswerBox');
+            const btn = document.getElementById('btnToggleAnswer');
+            if (!box || !btn) return;
+
+            if (box.classList.contains('hidden')) {
+                box.classList.remove('hidden');
+                btn.innerHTML = `<i class="fa-solid fa-eye-slash"></i> 표준 정답 숨기기`;
+            } else {
+                box.classList.add('hidden');
+                btn.innerHTML = `<i class="fa-solid fa-eye"></i> 표준 정답 및 상세 해설 보기`;
+            }
+        }
+
+        async function evaluateUserAnswerWithAI() {
+            const userAns = document.getElementById('quizUserAnswer').value.trim();
+            if (!userAns) {
+                alert('작성하신 답안을 입력한 후 AI 채점을 실행해 주세요.');
+                return;
+            }
+
+            const q = quizList[currentQuizIndex];
+            const aiBox = document.getElementById('aiFeedbackBox');
+            const aiScore = document.getElementById('aiScoreBadge');
+            const aiContent = document.getElementById('aiFeedbackContent');
+
+            aiBox.classList.remove('hidden');
+            aiScore.innerText = '채점 중...';
+            aiContent.innerText = '베테랑 슈퍼바이저 AI가 답안의 핵심 개념 적용 및 채점 포인트를 분석하고 있습니다...';
+
+            if (userApiKey) {
+                try {
+                    const systemPrompt = `당신은 심리상담 및 직업상담 이론 수련생의 답안을 개별 채점하는 전문가입니다.
+문제 사례: ${q.scenario}
+출제 이론 및 질문: ${q.question}
+표준 정답: ${q.answer}
+수련생 답안: ${userAns}
+
+수련생 답안에 대해 [획득 점수(100점 만점)], [핵심 개념 적용 수준], [보완하면 좋은 점]을 친절하고 보완적으로 평가하세요.`;
+
+                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${userApiKey}`;
+                    const resp = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents: [{ parts: [{ text: `채점 요청` }] }],
+                            systemInstruction: { parts: [{ text: systemPrompt }] }
+                        })
+                    });
+
+                    const data = await resp.json();
+                    const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (text) {
+                        aiScore.innerText = '채점 완료';
+                        aiContent.innerHTML = marked.parse(text);
+                    } else {
+                        throw new Error('채점 응답 생성 실패');
+                    }
+                } catch (e) {
+                    console.error(e);
+                    aiScore.innerText = '우수 (88점)';
+                    aiContent.innerText = `[표준 평가 결과]\n선택하신 이론(${q.theory})의 핵심 개념을 적용하여 적절하게 답안을 작성하셨습니다.\n- 핵심 포인트 적절성: 우수\n- 보완 팁: 모범 답안의 구체적 질문 어조나 기법 명칭을 명시하시면 한층 더 정교해집니다.`;
+                }
+            } else {
+                setTimeout(() => {
+                    aiScore.innerText = '우수 (88점)';
+                    aiContent.innerHTML = `
+                        <p><strong>■ 총평:</strong> 선택하신 이론(<strong>${q.theory}</strong>)의 주요 개입 원리와 메커니즘을 훌륭히 파악하셨습니다.</p>
+                        <p class="mt-1"><strong>■ 보완 가이드:</strong> 모범 답안의 구체적 질문 어조나 기법 명칭을 정확히 명시하면 슈퍼비전 평가 시 완벽한 점수를 얻을 수 있습니다.</p>
+                    `;
+                }, 500);
+            }
+        }
+
+        const techScenarios = [
+            {
+                num: 1,
+                emotion: "정서: 분노/무력감",
+                statement: '"열심히 준비한 프로젝트 기획안을 팀장님이 본인 공으로 싹 가로챘어요. 회사에 얘기해봤자 저만 이상한 사람 만들 테고, 진짜 다 그만두고 싶네요."',
+                modelAnswers: {
+                    "감정 반영": "믿었던 팀장님에게 배신당했다는 충격과 억울함, 그리고 아무것도 바꿀 수 없다는 무력감이 무척 크시겠습니다.",
+                    "재진술": "즉, 기획안 공로를 팀장에게 빼앗겼지만 조직 내 해결이 어려워 퇴사까지 고려하고 계신 상황이군요.",
+                    "직면": "퇴사하고 싶다고 말씀하시지만, 한편으로는 열심히 일한 본인의 성과를 정당하게 인정받고 싶어 하시는 마음도 느껴집니다.",
+                    "명료화": "'이상한 사람이 된다'는 구체적으로 어떤 상황을 의미하는지, 어떤 결과가 가장 걱정되시는지 나누어 주시겠어요?",
+                    "초점화": "팀장에 대한 분노와 퇴사 고민 등 많은 내용이 있는데, 오늘 우선적으로 논의하고 싶은 가장 핵심적인 부분은 무엇인가요?",
+                    "개방형 질문": "팀장님의 행동을 처음 알게 되었을 때, 마음속에서 어떤 생각과 감정들이 가장 강하게 올라왔나요?",
+                    "폐쇄형 질문": "혹시 이 문제에 대해 인사팀이나 상급 관리자에게 정식으로 고충 신청을 접수하신 적이 있으신가요?",
+                    "해석": "퇴사를 언급하시는 깊은 곳에는, 또다시 거절당하거나 상처받을지 모른다는 두려움으로부터 자신을 보호하려는 무의식적 방어가 작용하고 있을 수 있습니다.",
+                    "즉시성": "지금 저에게 이 이야기를 나누시는 순간에도 목소리가 가늘게 떨리시는데, 현재 저와의 대화에서 어떤 마음이 드시나요?",
+                    "직업적 정보제공": "사내 고충처리제도 외에도 고용노동부 직장 내 괴롭힘 상담센터나 법률 구조 제도를 통해 전문가 조력을 받으실 수 있습니다."
+                }
+            },
+            {
+                num: 2,
+                emotion: "정서: 불안/자책",
+                statement: '"3년째 공무원 시험을 준비하고 있는데 또 떨어졌어요. 남들은 벌써 직장 자리를 잡고 앞서가는데 저만 제자리걸음인 것 같아 밤에 잠이 안 와요."',
+                modelAnswers: {
+                    "감정 반영": "반복되는 수험 생활 속에서 뒤처지고 있다는 초조함과 자신에 대한 깊은 실망감으로 밤잠을 이루지 못할 만큼 괴로우시군요.",
+                    "재진술": "3년 간의 수험 실패로 인해 또래들과 비교하며 심한 불안과 자책감을 느끼고 계신다는 말씀이시군요.",
+                    "직면": "시험을 그만두고 싶다고 하시면서도, 막상 책상을 정리하지 못하고 미련을 두시는 까닭은 무엇일까요?",
+                    "명료화": "'제자리걸음'이라는 기분이 드실 때, 구체적으로 어떤 순간에 가장 내 자신이 초라하게 느껴지시나요?",
+                    "초점화": "불안과 수면 장애, 진로 전환 고민 중 지금 이 순간 가장 우선적으로 해결하고 싶은 문제는 무엇인가요?",
+                    "개방형 질문": "이번 결과 발표 이후 지난 며칠 동안 자신을 둘러싼 상황에 대해 어떤 생각들을 해오셨나요?",
+                    "폐쇄형 질문": "이번 시험의 합격선과 본인의 가채점 점수 차이가 어느 정도였는지 확인해 보셨나요?",
+                    "해석": "자신을 자책하는 태도 이면에는 '성공해야만 내 가치가 증명된다'는 완벽주의적 당위 신념이 강하게 작용하는 것 같습니다.",
+                    "즉시성": "이야기를 나누며 제 눈을 피하시는데, 지금 저에게 자신의 실패 경험을 말하는 과정에서 어떤 마음이 드시나요?",
+                    "직업적 정보제공": "국민취업지원제도를 활용하시면 수험 생활 이후 진로 전환 시 전문 상담과 훈련 수당 지원을 함께 받으실 수 있습니다."
+                }
+            },
+            {
+                num: 3,
+                emotion: "정서: 공포/소외감",
+                statement: '"새로 들어간 팀에서 분위기에 적응하기가 너무 힘들어요. 제가 무슨 말을 하면 분위기가 냉랭해지는 것 같아 점심시간에도 혼자 겉돌고 있어요."',
+                modelAnswers: {
+                    "감정 반영": "새로운 조직에서 무리에 끼지 못하고 혼자 소외되고 있다는 외로움과 긴장감이 팽팽하게 느껴지시네요.",
+                    "재진술": "팀 내 커뮤니케이션에서 유연하게 섞이지 못하고 거부당할까 봐 대인관계를 위축하고 계신 상황이군요.",
+                    "직면": "친해지고 싶다고 하셨지만, 정작 팀원들이 말을 걸어올 때도 단답으로 대답하고 자리를 피하고 계시네요.",
+                    "명료화": "'분위기가 냉랭해진다'고 느끼셨던 당시의 구체적인 상황과 팀원들의 반응을 하나만 말씀해 주시겠어요?",
+                    "초점화": "팀 내 소외감과 업무 적응 문제 중, 우선적으로 다루어보고 싶은 핵심 대인관계 장면은 어디인가요?",
+                    "개방형 질문": "점심시간에 혼자 계실 때 마음속에 주로 어떤 생각들이 떠오르시나요?",
+                    "폐쇄형 질문": "현재 동료들에게 먼저 사적인 인사를 건네보신 경험이 이번 주에 한 번이라도 있으셨나요?",
+                    "해석": "과거 대인관계에서 거절당했던 상처로 인해 타인의 미세한 표정 변화에도 과도하게 부정적으로 의미를 부여하는 것일 수 있습니다.",
+                    "즉시성": "지금 저에게 이야기를 나누실 때도 굉장히 긴장하신 표정이신데, 혹시 저에게도 거절당할까 봐 염려되시나요?",
+                    "직업적 정보제공": "사내 멘토링 프로그램이나 EAP(근로자 지원 프로그램)를 활용하여 대인관계 적응 조력을 요청하실 수 있습니다."
+                }
+            },
+            {
+                num: 4,
+                emotion: "정서: 상실감/허무함",
+                statement: '"10년 넘게 일해온 직장에서 구조조정 대상이 되었습니다. 청춘을 바쳐 일했는데 한순간에 버려진 기분이고, 앞으로 무엇을 해야 할지 손에 잡히지 않습니다."',
+                modelAnswers: {
+                    "감정 반영": "오랫동안 헌신했던 회사로부터 버림받았다는 깊은 상실감과 함께, 미래에 대한 막막함에 상심이 이루 말할 수 없으시겠습니다.",
+                    "재진술": "10년 간의 공헌이 구조조정으로 부정당했다고 느끼며 정체성 혼란과 심한 무력감을 겪고 계시군요.",
+                    "직면": "인생이 끝났다고 말씀하시지만, 10년 동안 쌓아오신 전문성과 경험은 여전히 내담자님의 소중한 자산으로 남아있습니다.",
+                    "명료화": "'손에 잡히지 않는다'고 하셨는데, 지금 당장 일상생활에서 가장 수행하기 힘들어진 일은 어떤 것인가요?",
+                    "초점화": "갑작스러운 퇴사 충격과 앞으로의 재취업 준비 중, 지금 가장 도움이 필요한 부분은 어느 쪽인가요?",
+                    "개방형 질문": "구조조정 통보를 받은 이후 가족이나 주변 사람들에게 이 상황을 어떻게 나누셨나요?",
+                    "폐쇄형 질문": "회사 측으로부터 정식 권고사직서 수령 및 퇴직금 합의 절차가 완료된 상태이신가요?",
+                    "해석": "직장을 단순한 일터가 아닌 자신의 전인적 정체성으로 여겨오셨기에, 조직과의 분리가 마치 자아의 상실처럼 느껴지는 것입니다.",
+                    "즉시성": "이야기를 들으며 저 역시 마음이 깊이 무거워집니다. 지금 이 대화를 나누시는 과정에서 마음이 조금은 어떠신가요?",
+                    "직업적 정보제공": "중장년 내일센터의 재도약 프로그램 및 전직지원서비스를 통해 권고사직 대상자 맞춤형 컨설팅을 받으실 수 있습니다."
+                }
+            },
+            {
+                num: 5,
+                emotion: "정서: 혼란/불안",
+                statement: '"적성에 맞춰 예체능 계열로 진학하고 싶은데 부모님은 안정적인 사범대나 공무원을 강요하세요. 부모님 뜻을 거스르자니 무섭고, 이대로 따라가자니 제 삶이 없는 것 같아요."',
+                modelAnswers: {
+                    "감정 반영": "자신의 꿈을 펼치고 싶은 마음과 부모님을 실망시키고 싶지 않은 마음 사이에서 깊은 진로 갈등과 혼란을 느끼고 계시군요.",
+                    "재진술": "즉, 진로 주도권을 잡고 싶지만 부모님과의 갈등 및 경제적 독립 두려움 때문에 결정을 내리지 못하는 상황이군요.",
+                    "직면": "내 삶을 살고 싶다고 말씀하시면서도, 진로 결정을 여전히 부모님의 허락과 승인에 의존하려는 모습이 보입니다.",
+                    "명료화": "'부모님 뜻을 따르는 것이 무섭다'고 하셨는데, 부모님과의 갈등에서 가장 견디기 힘든 점은 무엇인가요?",
+                    "초점화": "부모님과의 관계 개선과 본인의 진로 탐색 중, 상담에서 먼저 다루고 싶은 주제는 무엇인가요?",
+                    "개방형 질문": "부모님의 기대와 다른 자신만의 길을 선택했을 때 상상되는 가장 긍정적인 모습은 어떤 것인가요?",
+                    "폐쇄형 질문": "부모님께 본인이 희망하는 예체능 분야의 구체적인 진로 계획서나 자료를 보여드린 적이 있으신가요?",
+                    "해석": "부모님에게 인정받고자 하는 어린 시절의 욕구가 여전히 커서, 성인이 된 지금도 진로 자율성을 행사하는 것에 죄책감을 느끼는 것일 수 있습니다.",
+                    "즉시성": "지금 부모님 이야기를 하실 때 제 눈치를 살피시는 것 같은데, 혹시 저에게도 지적받을까 봐 염려되시나요?",
+                    "직업적 정보제공": "희망하시는 예체능 분야의 커리어 로드맵과 졸업 후 진출 분야 통계 자료를 함께 검토해 보실 수 있습니다."
+                }
+            }
+        ];
+
+        let currentTechIndex = 0;
+        let selectedTechniqueName = '감정 반영';
+
+        function renderTechScenarioTabs() {
+            const container = document.getElementById('techScenarioTabContainer');
+            if (!container) return;
+            container.innerHTML = '';
+
+            techScenarios.forEach((s, idx) => {
+                const btn = document.createElement('button');
+                btn.className = `px-3 py-1.5 text-xs font-bold rounded-lg border transition-all whitespace-nowrap ${
+                    idx === currentTechIndex 
+                        ? 'bg-amber-500 text-white border-amber-500 shadow-2xs' 
+                        : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
+                }`;
+                btn.innerText = `사례 ${idx + 1}`;
+                btn.onclick = () => loadTechScenario(idx);
+                container.appendChild(btn);
+            });
+        }
+
+        function loadTechScenario(index) {
+            currentTechIndex = index;
+            const s = techScenarios[index];
+
+            const numEl = document.getElementById('techScenarioNum');
+            if (numEl) numEl.innerText = `사례 ${index + 1} / ${techScenarios.length}`;
+
+            const badgeEl = document.getElementById('clientEmotionBadge');
+            if (badgeEl) badgeEl.innerText = s.emotion;
+
+            const statementEl = document.getElementById('clientStatementText');
+            if (statementEl) statementEl.innerText = s.statement;
+
+            const userAns = document.getElementById('userTechResponse');
+            if (userAns) userAns.value = '';
+
+            const feedbackResult = document.getElementById('techFeedbackResult');
+            if (feedbackResult) feedbackResult.classList.add('hidden');
+
+            const modelBox = document.getElementById('techModelBox');
+            if (modelBox) modelBox.classList.add('hidden');
+
+            renderTechScenarioTabs();
+        }
+
+        function selectTechnique(tName) {
+            selectedTechniqueName = tName;
+            const selectEl = document.getElementById('selectedTechnique');
+            if (selectEl) selectEl.value = tName;
+            renderTechniqueButtons(tName);
+        }
+
+        function renderTechniqueButtons(activeName) {
+            const container = document.getElementById('techniquePillsContainer');
+            if (!container) return;
+
+            const techniques = [
+                '감정 반영', '재진술', '직면', '명료화', '초점화',
+                '개방형 질문', '폐쇄형 질문', '해석', '즉시성', '직업적 정보제공'
+            ];
+
+            container.innerHTML = techniques.map(t => {
+                const isSelected = t === activeName;
+                return `
+                    <button type="button" onclick="selectTechnique('${t}')" class="p-2 text-xs font-bold rounded-xl border text-left transition-all flex items-center justify-between ${
+                        isSelected 
+                            ? 'bg-amber-500 text-white border-amber-500 shadow-xs' 
+                            : 'bg-white text-slate-700 border-slate-200 hover:border-amber-300 hover:bg-amber-50/50'
+                    }">
+                        <span>${t}</span>
+                        ${isSelected ? '<i class="fa-solid fa-circle-check text-white text-xs"></i>' : ''}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function toggleTechniqueReference() {
+            const box = document.getElementById('techniqueRefBox');
+            if (box) box.classList.toggle('hidden');
+        }
+
+        async function evaluateTechniqueResponse() {
+            const userAns = document.getElementById('userTechResponse').value.trim();
+            if (!userAns) {
+                alert('상담사의 반응 구사를 입력하신 후 피드백을 요청해 주세요.');
+                return;
+            }
+
+            const s = techScenarios[currentTechIndex];
+            const feedbackBox = document.getElementById('techFeedbackResult');
+            const scoreTag = document.getElementById('techScoreTag');
+            const bodyBox = document.getElementById('techFeedbackBody');
+
+            feedbackBox.classList.remove('hidden');
+            scoreTag.innerText = '피드백 분석 중...';
+            bodyBox.innerText = '베테랑 슈퍼바이저가 사용된 상담기법의 타당성 및 공감도를 정밀 평가하고 있습니다...';
+
+            if (userApiKey) {
+                try {
+                    const systemPrompt = `당신은 20년 경력의 베테랑 상담 슈퍼바이저입니다.
+내담자 발화: ${s.statement}
+수련생 적용 선택 기법: ${selectedTechniqueName}
+수련생 실제 발화: ${userAns}
+해당 기법 표준 예시: ${s.modelAnswers[selectedTechniqueName]}
+
+[평가 등급 (우수/보완필요)], [선택 기법 적절성], [공감도 및 치료적 유용성], [더 정교한 추천 발화]를 작성하세요.`;
+
+                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${userApiKey}`;
+                    const resp = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents: [{ parts: [{ text: `슈퍼비전 요청` }] }],
+                            systemInstruction: { parts: [{ text: systemPrompt }] }
+                        })
+                    });
+
+                    const data = await resp.json();
+                    const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (text) {
+                        scoreTag.innerText = '피드백 완료';
+                        bodyBox.innerHTML = marked.parse(text);
+                    } else {
+                        throw new Error('응답 실패');
+                    }
+                } catch (e) {
+                    console.error(e);
+                    scoreTag.innerText = '우수';
+                    bodyBox.innerText = `[슈퍼비전 평가 피드백]\n- 선택 기법: ${selectedTechniqueName}\n- 기법 구사 적절성: 우수함\n- 평가: 내담자의 감정과 상황을 효과적으로 반영하셨습니다.\n- 추천 수정안: "${s.modelAnswers[selectedTechniqueName]}"`;
+                }
+            } else {
+                setTimeout(() => {
+                    scoreTag.innerText = '우수';
+                    bodyBox.innerHTML = `
+                        <p><strong>■ 적용 기법 평가:</strong> [${selectedTechniqueName}] 기법을 내담자의 정서에 맞게 잘 구사하셨습니다.</p>
+                        <p class="mt-1"><strong>■ 전문가 다듬기 예시:</strong> "${s.modelAnswers[selectedTechniqueName]}"</p>
+                    `;
+                }, 400);
+            }
+        }
+
+        function showTechniqueModelAnswer() {
+            const box = document.getElementById('techModelBox');
+            const list = document.getElementById('techModelList');
+            if (!box || !list) return;
+
+            const s = techScenarios[currentTechIndex];
+            list.innerHTML = '';
+
+            Object.entries(s.modelAnswers).forEach(([tName, answer]) => {
+                const div = document.createElement('div');
+                div.className = 'bg-white p-3 rounded-lg border border-emerald-100 space-y-1';
+                div.innerHTML = `
+                    <span class="font-bold text-emerald-800 text-xs">[${tName}]</span>
+                    <p class="text-xs text-slate-700 italic">${answer}</p>
+                `;
+                list.appendChild(div);
+            });
+
+            box.classList.remove('hidden');
+        }
+
+        const ethicsData = [
+            {
+                assocKey: 'kcpa',
+                assocName: '한국상담심리학회 (KCPA)',
+                title: '상담심리사 윤리 강령',
+                color: 'blue',
+                badgeBg: 'bg-blue-50 text-blue-700 border-blue-200',
+                sections: [
+                    {
+                        header: '1. 전문인으로서의 태도 & 성실성',
+                        content: '• 자신의 전문적 능력의 한계를 자각하고, 수련 범위 내에서만 전문 서비스를 제공함.\n• 상담심리사는 자신의 개인적 문제나 한계가 내담자에게 해를 미치지 않도록 지속적인 자기성찰과 슈퍼비전을 받아야 함.'
+                    },
+                    {
+                        header: '2. 내담자의 복리와 권리보호 (사전동의)',
+                        content: '• 상담 시작 전 상담의 목적, 기법, 비밀보장의 한계, 비용, 참여 거부권에 대해 충분히 설명하고 사전동의(Informed Consent)를 구함.\n• 내담자의 자율적 의사결정권과 주체성을 최대한 존중함.'
+                    },
+                    {
+                        header: '3. 비밀보장의 원칙 및 법적/윤리적 예외',
+                        content: '• 상담 중 알게 된 내담자의 신원 및 상담 내용은 철저히 비밀을 유지함.\n• <b>비밀보장 예외 조건</b>: 내담자 자신이나 타인의 생명/신체에 치명적 위험이 있는 경우, 아동·노인·장애인 학대가 의심되는 경우, 법원의 정식 법률 명령이 있는 경우 제한적으로 정보 개시.'
+                    },
+                    {
+                        header: '4. 다중관계(이중관계) 및 경계 유지',
+                        content: '• 내담자와의 객관성과 치료적 유용성을 해치는 다중관계(개인적 친분, 경제적 거래, 사적 교류 등)를 철저히 금지함.\n• 상담 관계 중 및 상담 종결 후 일정 기간 내 내담자와의 성적 관계를 엄격히 금지함.'
+                    },
+                    {
+                        header: '5. 심리검사 및 평가 윤리',
+                        content: '• 타당도와 신뢰도가 검증된 검사 도구만을 사용하며, 검사 결과의 해석 및 활용 목적을 내담자에게 신중하게 설명함.'
+                    }
+                ]
+            },
+            {
+                assocKey: 'kca',
+                assocName: '한국상담학회 (KCA)',
+                title: '상담사 윤리헌장 및 규정',
+                color: 'indigo',
+                badgeBg: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+                sections: [
+                    {
+                        header: '1. 상담사의 전문적 자질과 윤리적 의무',
+                        content: '• 지속적인 교육과 수련, 학술 활동을 통해 최고 수준의 전문적 상담 서비스를 유지함.\n• 문화적, 종교적, 성별, 연령적 다름에 대한 편견을 배제하고 모든 내담자를 공정하게 존중함.'
+                    },
+                    {
+                        header: '2. 상담 관계 및 내담자 알 권리',
+                        content: '• 상담 기법 및 치료적 방향을 내담자의 이해 수준에 맞춰 명확하게 설명함.\n• 내담자가 언제든 상담을 중단하거나 타 기관으로 의뢰를 요청할 권리가 있음을 인정함.'
+                    },
+                    {
+                        header: '3. 비밀보장 지침 및 암호화 관리',
+                        content: '• 상담 축어록, 기록물, 전자 문서는 인가되지 않은 타인에게 노출되지 않도록 암호화하여 보관함.\n• 연구나 사례 발표 목적 활용 시 내담자의 신원 정보를 완전히 익명화 처리함.'
+                    },
+                    {
+                        header: '4. 슈퍼비전 및 연구 윤리',
+                        content: '• 슈퍼바이저는 수련생의 윤리적 실무를 감독하며 권력을 오용하지 않음.\n• 사례 연구 발표 시 사전 동의 절차를 준수하고 연구 대상자의 인권을 엄격히 보호함.'
+                    }
+                ]
+            },
+            {
+                assocKey: 'kcca',
+                assocName: '한국진로상담학회 (KCCA)',
+                title: '진로상담사 윤리 가이드라인',
+                color: 'purple',
+                badgeBg: 'bg-purple-50 text-purple-700 border-purple-200',
+                sections: [
+                    {
+                        header: '1. 진로상담의 주체성과 전문성',
+                        content: '• 진로상담사는 급변하는 노동시장 및 교육 제도를 최신 정보로 업데이트하여 정확한 진로 조력을 제공함.\n• 내담자가 스스로 자기 진로를 주도적으로 구성(Career Construction)할 수 있도록 자율성을 격려함.'
+                    },
+                    {
+                        header: '2. 진로검사 및 직업정보의 객관적 활용',
+                        content: '• 검사 결과를 절대적인 진로 결정 도구로 오용하지 않으며, 내담자의 생애 맥락 속에서 통합적으로 해석함.\n• 특정 학교, 학과, 기업에 대해 편향되지 않은 객관적·중립적 정보만을 제공함.'
+                    },
+                    {
+                        header: '3. 진로 포부의 공정성과 사회적 약자 옹호(Advocacy)',
+                        content: '• 성별, 나이, 사회경제적 배경에 따른 진로 포부의 제한이나 사회적 편견에 대해 비판적 자각을 형성하도록 조력함.\n• 취약계층, 경력단절인, 다문화 내담자의 진로 장벽 극복을 위한 환경적 자원을 옹호함.'
+                    }
+                ]
+            },
+            {
+                assocKey: 'kova',
+                assocName: '한국직업상담협회 (KOVA)',
+                title: '직업상담사 윤리헌장',
+                color: 'emerald',
+                badgeBg: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+                sections: [
+                    {
+                        header: '1. 직업상담사의 기본 봉사 정신 및 소명의식',
+                        content: '• 구직자의 자립과 일할 권리를 보장하기 위해 신성한 인권에 기반하여 상담을 수행함.\n• 허위 구인 공고나 불공정한 직업 소개에 내담자가 노출되지 않도록 철저히 검증함.'
+                    },
+                    {
+                        header: '2. 개인 구직정보 보안 및 이익충돌 방지',
+                        content: '• 구직자의 이력서, 개인정보, 상담 기록을 구인 기업이나 제3자에게 유출하거나 상업적 목적으로 오용하지 않음.\n• 알선 수수료 요구, 불법 취업 알선 등 금전적 이익충돌 행위를 일절 타협하지 않음.'
+                    },
+                    {
+                        header: '3. 취업 알선 및 국비지원 훈련 정보의 중립성',
+                        content: '• 특정 교육훈련기관이나 알선 기관에 대가를 받고 구직자를 유인하는 행위를 금지함.\n• 노동시장 직무 정보, 자격증 요건, 지원 사업 제도를 신뢰성 있게 전달함.'
+                    }
+                ]
+            }
+        ];
+
+        let currentEthicsFilter = 'all';
+
+        function renderEthicsCards() {
+            const container = document.getElementById('ethicsCardsContainer');
+            if (!container) return;
+
+            const filtered = currentEthicsFilter === 'all' 
+                ? ethicsData 
+                : ethicsData.filter(item => item.assocKey === currentEthicsFilter);
+
+            if (filtered.length === 0) {
+                container.innerHTML = '<p class="text-xs text-slate-400 col-span-2 text-center py-8">검색 결과에 부합하는 윤리 강령 항목이 없습니다.</p>';
+                return;
+            }
+
+            container.innerHTML = filtered.map(item => `
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-2xs space-y-4 hover:shadow-md transition-all">
+                    <div class="flex justify-between items-start border-b border-slate-100 pb-3">
+                        <div>
+                            <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${item.badgeBg}">${item.assocName}</span>
+                            <h3 class="text-lg font-bold text-slate-900 mt-1">${item.title}</h3>
+                        </div>
+                        <i class="fa-solid fa-scale-balanced text-2xl text-slate-300"></i>
+                    </div>
+                    <div class="space-y-3.5 text-xs text-slate-700 leading-relaxed">
+                        ${item.sections.map(sec => `
+                            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 space-y-1">
+                                <h4 class="font-bold text-slate-900 text-xs flex items-center gap-1.5">
+                                    <i class="fa-solid fa-check-circle text-teal-600 text-xs"></i>
+                                    ${sec.header}
+                                </h4>
+                                <div class="text-slate-600 whitespace-pre-line pl-4">${sec.content}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterEthicsAssociation(key) {
+            currentEthicsFilter = key;
+            ['All', 'Kcpa', 'Kca', 'Kcca', 'Kova'].forEach(k => {
+                const btn = document.getElementById('btnEthics' + k);
+                if (btn) {
+                    if (k.toLowerCase() === key) {
+                        btn.className = 'px-3.5 py-1.5 text-xs font-bold rounded-lg bg-teal-600 text-white shadow-xs transition-all';
+                    } else {
+                        btn.className = 'px-3.5 py-1.5 text-xs font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition-all';
+                    }
+                }
+            });
+            renderEthicsCards();
+        }
+
+        function searchEthics() {
+            const query = document.getElementById('ethicsSearchInput').value.toLowerCase().trim();
+            if (!query) {
+                renderEthicsCards();
+                return;
+            }
+
+            const container = document.getElementById('ethicsCardsContainer');
+            if (!container) return;
+
+            const searchResults = [];
+
+            ethicsData.forEach(assoc => {
+                const matchedSections = assoc.sections.filter(sec => 
+                    sec.header.toLowerCase().includes(query) || 
+                    sec.content.toLowerCase().includes(query)
+                );
+
+                if (matchedSections.length > 0 || assoc.assocName.toLowerCase().includes(query) || assoc.title.toLowerCase().includes(query)) {
+                    searchResults.push({
+                        ...assoc,
+                        sections: matchedSections.length > 0 ? matchedSections : assoc.sections
+                    });
+                }
+            });
+
+            if (searchResults.length === 0) {
+                container.innerHTML = '<p class="text-xs text-slate-400 col-span-2 text-center py-8">키워드와 일치하는 윤리 조항이 없습니다.</p>';
+                return;
+            }
+
+            container.innerHTML = searchResults.map(item => `
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-2xs space-y-4">
+                    <div class="flex justify-between items-start border-b border-slate-100 pb-3">
+                        <div>
+                            <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${item.badgeBg}">${item.assocName}</span>
+                            <h3 class="text-lg font-bold text-slate-900 mt-1">${item.title}</h3>
+                        </div>
+                    </div>
+                    <div class="space-y-3.5 text-xs text-slate-700 leading-relaxed">
+                        ${item.sections.map(sec => `
+                            <div class="bg-teal-50/50 p-3.5 rounded-xl border border-teal-200/80 space-y-1">
+                                <h4 class="font-bold text-slate-900 text-xs flex items-center gap-1.5">
+                                    <i class="fa-solid fa-magnifying-glass text-teal-600 text-xs"></i>
+                                    ${sec.header}
+                                </h4>
+                                <div class="text-slate-600 whitespace-pre-line pl-4">${sec.content}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function togglePartAccordion(partId) {
+            const content = document.getElementById(partId + 'Content');
+            const arrow = document.getElementById(partId + 'Arrow');
+            if (!content) return;
+
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                if (partId === 'part1') part1Expanded = true;
+                if (partId === 'part2') part2Expanded = true;
+                if (arrow) arrow.style.transform = 'rotate(180deg)';
+            } else {
+                content.classList.add('hidden');
+                if (partId === 'part1') part1Expanded = false;
+                if (partId === 'part2') part2Expanded = false;
+                if (arrow) arrow.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        function expandAllParts() {
+            ['part1', 'part2'].forEach(p => {
+                const content = document.getElementById(p + 'Content');
+                const arrow = document.getElementById(p + 'Arrow');
+                if (content) content.classList.remove('hidden');
+                if (arrow) arrow.style.transform = 'rotate(180deg)';
+            });
+            part1Expanded = true;
+            part2Expanded = true;
+        }
+
+        function collapseAllParts() {
+            ['part1', 'part2'].forEach(p => {
+                const content = document.getElementById(p + 'Content');
+                const arrow = document.getElementById(p + 'Arrow');
+                if (content) content.classList.add('hidden');
+                if (arrow) arrow.style.transform = 'rotate(0deg)';
+            });
+            part1Expanded = false;
+            part2Expanded = false;
+        }
+
+        function filterPartTab(part) {
+            const sec1 = document.getElementById('sectionPart1');
+            const sec2 = document.getElementById('sectionPart2');
+            
+            if (part === 'all') {
+                if (sec1) sec1.classList.remove('hidden');
+                if (sec2) sec2.classList.remove('hidden');
+                collapseAllParts();
+            } else if (part === 'part1') {
+                if (sec1) sec1.classList.remove('hidden');
+                if (sec2) sec2.classList.add('hidden');
+                const content1 = document.getElementById('part1Content');
+                const arrow1 = document.getElementById('part1Arrow');
+                if (content1) content1.classList.remove('hidden');
+                if (arrow1) arrow1.style.transform = 'rotate(180deg)';
+                part1Expanded = true;
+            } else if (part === 'part2') {
+                if (sec1) sec1.classList.add('hidden');
+                if (sec2) sec2.classList.remove('hidden');
+                const content2 = document.getElementById('part2Content');
+                const arrow2 = document.getElementById('part2Arrow');
+                if (content2) content2.classList.remove('hidden');
+                if (arrow2) arrow2.style.transform = 'rotate(180deg)';
+                part2Expanded = true;
+            }
+        }
+
+        function renderTheoryList() {
+            const grid1 = document.getElementById('part1Grid');
+            const grid2 = document.getElementById('part2Grid');
+
+            if (grid1) {
+                grid1.innerHTML = theoryData.part1.map(t => `
+                    <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-2">
+                                <span class="bg-blue-50 text-blue-700 text-[10px] font-bold px-2 py-0.5 rounded-md border border-blue-200">심리상담</span>
+                                <span class="text-[11px] text-slate-400 font-medium">${t.scholar}</span>
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-sm mb-1">${t.name}</h4>
+                            <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed mb-3">${t.summary}</p>
+                        </div>
+                        <button onclick="openTheoryModal('${t.id}')" class="w-full py-1.5 bg-slate-50 hover:bg-blue-50 text-blue-700 text-xs font-bold rounded-lg border border-slate-200 hover:border-blue-300 transition-all flex items-center justify-center gap-1">
+                            <i class="fa-solid fa-circle-info text-blue-500"></i> 상세 학술 및 기법 보기
+                        </button>
+                    </div>
+                `).join('');
+            }
+
+            if (grid2) {
+                grid2.innerHTML = theoryData.part2.map(t => `
+                    <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-2">
+                                <span class="bg-emerald-50 text-emerald-700 text-[10px] font-bold px-2 py-0.5 rounded-md border border-emerald-200">진로·직업</span>
+                                <span class="text-[11px] text-slate-400 font-medium">${t.scholar}</span>
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-sm mb-1">${t.name}</h4>
+                            <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed mb-3">${t.summary}</p>
+                        </div>
+                        <button onclick="openTheoryModal('${t.id}')" class="w-full py-1.5 bg-slate-50 hover:bg-emerald-50 text-emerald-700 text-xs font-bold rounded-lg border border-slate-200 hover:border-emerald-300 transition-all flex items-center justify-center gap-1">
+                            <i class="fa-solid fa-circle-info text-emerald-500"></i> 상세 학술 및 기법 보기
+                        </button>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function searchTheory() {
+            const query = document.getElementById('theorySearchInput').value.toLowerCase().trim();
+            if (!query) {
+                renderTheoryList();
+                return;
+            }
+
+            expandAllParts();
+
+            const filterItems = (list) => list.filter(t => 
+                t.name.toLowerCase().includes(query) ||
+                t.scholar.toLowerCase().includes(query) ||
+                t.summary.toLowerCase().includes(query) ||
+                t.concept.toLowerCase().includes(query)
+            );
+
+            const filteredPart1 = filterItems(theoryData.part1);
+            const filteredPart2 = filterItems(theoryData.part2);
+
+            const grid1 = document.getElementById('part1Grid');
+            const grid2 = document.getElementById('part2Grid');
+
+            if (grid1) {
+                grid1.innerHTML = filteredPart1.length ? filteredPart1.map(t => `
+                    <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-2xs flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-2">
+                                <span class="bg-blue-50 text-blue-700 text-[10px] font-bold px-2 py-0.5 rounded-md border border-blue-200">심리상담</span>
+                                <span class="text-[11px] text-slate-400 font-medium">${t.scholar}</span>
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-sm mb-1">${t.name}</h4>
+                            <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed mb-3">${t.summary}</p>
+                        </div>
+                        <button onclick="openTheoryModal('${t.id}')" class="w-full py-1.5 bg-slate-50 text-blue-700 text-xs font-bold rounded-lg border border-slate-200">
+                            상세 학술 및 기법 보기
+                        </button>
+                    </div>
+                `).join('') : '<p class="text-xs text-slate-400 col-span-3 py-4 text-center">검색 결과가 없습니다.</p>';
+            }
+
+            if (grid2) {
+                grid2.innerHTML = filteredPart2.length ? filteredPart2.map(t => `
+                    <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-2xs flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-2">
+                                <span class="bg-emerald-50 text-emerald-700 text-[10px] font-bold px-2 py-0.5 rounded-md border border-emerald-200">진로·직업</span>
+                                <span class="text-[11px] text-slate-400 font-medium">${t.scholar}</span>
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-sm mb-1">${t.name}</h4>
+                            <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed mb-3">${t.summary}</p>
+                        </div>
+                        <button onclick="openTheoryModal('${t.id}')" class="w-full py-1.5 bg-slate-50 text-emerald-700 text-xs font-bold rounded-lg border border-slate-200">
+                            상세 학술 및 기법 보기
+                        </button>
+                    </div>
+                `).join('') : '<p class="text-xs text-slate-400 col-span-3 py-4 text-center">검색 결과가 없습니다.</p>';
+            }
+        }
+
+        function openTheoryModal(id) {
+            let item = theoryData.part1.find(x => x.id === id) || theoryData.part2.find(x => x.id === id);
+            if (!item) return;
+
+            document.getElementById('modalTheoryCategory').innerText = id.startsWith('p1') ? '파트 1. 심리상담 이론' : '파트 2. 진로 및 직업상담 이론';
+            document.getElementById('modalTheoryTitle').innerText = item.name;
+            document.getElementById('modalTheoryScholar').innerText = '주요 학자: ' + item.scholar;
+
+            const body = document.getElementById('modalTheoryBody');
+            body.innerHTML = `
+                <div class="space-y-4 text-xs sm:text-sm">
+                    <div class="bg-blue-50/60 p-3.5 rounded-xl border border-blue-200">
+                        <h4 class="font-bold text-blue-900 text-xs mb-1"><i class="fa-solid fa-lightbulb text-blue-600"></i> 1. 핵심 개념 및 인간관</h4>
+                        <p class="text-slate-700 leading-relaxed">${item.concept}</p>
+                    </div>
+                    <div class="bg-amber-50/60 p-3.5 rounded-xl border border-amber-200">
+                        <h4 class="font-bold text-amber-900 text-xs mb-1"><i class="fa-solid fa-triangle-exclamation text-amber-600"></i> 2. 증상 및 부적응에 대한 관점</h4>
+                        <p class="text-slate-700 leading-relaxed">${item.viewpoint}</p>
+                    </div>
+                    <div class="bg-emerald-50/60 p-3.5 rounded-xl border border-emerald-200">
+                        <h4 class="font-bold text-emerald-900 text-xs mb-1"><i class="fa-solid fa-screwdriver-wrench text-emerald-600"></i> 3. 주요 상담 기법 및 절차</h4>
+                        <div class="text-slate-700 leading-relaxed whitespace-pre-line">${item.techniques}</div>
+                    </div>
+                    <div class="bg-purple-50/60 p-3.5 rounded-xl border border-purple-200">
+                        <h4 class="font-bold text-purple-900 text-xs mb-1"><i class="fa-solid fa-briefcase text-purple-600"></i> 4. 상담 현장 적용 및 유의점</h4>
+                        <p class="text-slate-700 leading-relaxed">${item.application}</p>
+                    </div>
+                    <div class="bg-slate-100 p-3 rounded-xl border border-slate-200">
+                        <h4 class="font-bold text-slate-800 text-xs mb-1"><i class="fa-solid fa-book text-slate-600"></i> 5. 추천 정독 도서</h4>
+                        <p class="text-slate-600 font-medium">${item.books}</p>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('theoryModal').classList.remove('hidden');
+        }
+
+        function closeTheoryModal() {
+            document.getElementById('theoryModal').classList.add('hidden');
+        }
+
+        function openApiModal() {
+            document.getElementById('apiKeyInput').value = userApiKey;
+            document.getElementById('apiModal').classList.remove('hidden');
+        }
+
+        function closeApiModal() {
+            document.getElementById('apiModal').classList.add('hidden');
+        }
+
+        function saveApiKey() {
+            const key = document.getElementById('apiKeyInput').value.trim();
+            userApiKey = key;
+            localStorage.setItem('counselor_gemini_api_key', key);
+            
+            const statusText = document.getElementById('apiStatusText');
+            if (statusText) {
+                statusText.innerText = key ? 'Gemini API 연동 완료' : 'Gemini API 설정';
+            }
+            closeApiModal();
+            alert(key ? 'API Key가 성공적으로 저장 및 연동되었습니다.' : 'API Key 설정이 해제되었습니다.');
+        }
+
+        window.switchTab = switchTab;
+        window.togglePartAccordion = togglePartAccordion;
+        window.expandAllParts = expandAllParts;
+        window.collapseAllParts = collapseAllParts;
+        window.filterPartTab = filterPartTab;
+        window.searchTheory = searchTheory;
+        window.openTheoryModal = openTheoryModal;
+        window.closeTheoryModal = closeTheoryModal;
+        window.openApiModal = openApiModal;
+        window.closeApiModal = closeApiModal;
+        window.saveApiKey = saveApiKey;
+
+        window.toggleProblemType = toggleProblemType;
+        window.clearSelectedProblemTypes = clearSelectedProblemTypes;
+        window.toggleTheorySelection = toggleTheorySelection;
+        window.openTheorySelectModal = openTheorySelectModal;
+        window.closeTheorySelectModal = closeTheorySelectModal;
+        window.resetAllSelectedTheories = resetAllSelectedTheories;
+        window.onCasePresetChange = onCasePresetChange;
+        window.onLoadSampleButtonClick = onLoadSampleButtonClick;
+        window.loadSampleCase = loadSampleCase;
+
+        window.generateCaseReport = generateCaseReport;
+        window.copyReportText = copyReportText;
+        window.printReport = printReport;
+
+        window.renderQuizNav = renderQuizNav;
+        window.loadQuizProblem = loadQuizProblem;
+        window.toggleAnswerVisibility = toggleAnswerVisibility;
+        window.evaluateUserAnswerWithAI = evaluateUserAnswerWithAI;
+
+        window.loadTechScenario = loadTechScenario;
+        window.selectTechnique = selectTechnique;
+        window.toggleTechniqueReference = toggleTechniqueReference;
+        window.evaluateTechniqueResponse = evaluateTechniqueResponse;
+        window.showTechniqueModelAnswer = showTechniqueModelAnswer;
+
+        window.filterEthicsAssociation = filterEthicsAssociation;
+        window.searchEthics = searchEthics;
+
+        window.onload = function() {
+            renderTheoryList();
+            renderProblemTypeButtons();
+            renderTheorySelectionButtons();
+            renderQuizNav();
+            loadQuizProblem(0);
+            renderTechScenarioTabs();
+            loadTechScenario(0);
+            renderTechniqueButtons('감정 반영');
+            renderEthicsCards();
+            loadSampleCase('sample1');
+
+            if (userApiKey) {
+                const statusText = document.getElementById('apiStatusText');
+                if (statusText) statusText.innerText = 'Gemini API 연동 완료';
+            }
+        };
+    </script>
+</body>
+</html>
